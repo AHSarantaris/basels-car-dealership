@@ -1,0 +1,154 @@
+{
+  "nav": {
+    "home": "홈",
+    "inventory": "재고 차량",
+    "about": "회사 소개",
+    "contact": "문의"
+  },
+  "hero": {
+    "tagline": "독일산 프리미엄 중고차",
+    "headline": "유럽 고품질 차량을 위한 믿을 수 있는 파트너",
+    "subheadline": "독일, 아시아 및 중동의 고객들에게 투명하고 전문적인 자동차 수출 서비스를 제공합니다.",
+    "cta_inventory": "재고 차량 보기",
+    "cta_contact": "문의하기"
+  },
+  "featured": {
+    "title": "추천 차량",
+    "subtitle": "현재 재고 중 엄선된 차량들",
+    "view_all": "전체 차량 보기"
+  },
+  "new_arrivals": {
+    "title": "신규 입고",
+    "subtitle": "최근 재고에 추가된 차량들"
+  },
+  "services": {
+    "title": "서비스 안내",
+    "subtitle": "어디에 계시든 다음 차량 구매를 간편하게 도와드립니다",
+    "pickup": {
+      "title": "딜러십 픽업",
+      "desc": "독일 뒤렌에 위치한 저희 딜러십에서 직접 차량을 인수하세요."
+    },
+    "delivery": {
+      "title": "차량 배달",
+      "desc": "독일 내 원하시는 주소로 도어투도어 배달을 제공합니다."
+    },
+    "shipping": {
+      "title": "전국 배송",
+      "desc": "독일 전역 어디든 빠르고 안정적인 운송 서비스를 제공합니다."
+    },
+    "export": {
+      "title": "국제 수출",
+      "desc": "한국, 아시아, 중동 및 전 세계를 위한 완전한 수출 서비스."
+    },
+    "cta": "문의하기"
+  },
+  "inventory": {
+    "title": "재고 차량",
+    "subtitle": "현재 보유 중인 고품질 중고차를 둘러보세요",
+    "count_singular": "대의 차량을 찾았습니다",
+    "count_plural": "대의 차량을 찾았습니다",
+    "filter_btn": "필터",
+    "sort_label": "정렬 기준",
+    "sort_price_asc": "가격 (낮은순)",
+    "sort_price_desc": "가격 (높은순)",
+    "sort_year_desc": "연식 (최신순)",
+    "sort_year_asc": "연식 (오래된순)",
+    "sort_date_desc": "입고일 (최신순)",
+    "sort_date_asc": "입고일 (오래된순)",
+    "sort_mileage_asc": "주행거리 (낮은순)",
+    "sort_mileage_desc": "주행거리 (높은순)",
+    "filter_title": "차량 필터",
+    "filter_make": "제조사",
+    "filter_type": "차종",
+    "filter_fuel": "연료",
+    "filter_transmission": "변속기",
+    "filter_price": "가격 범위 (€)",
+    "filter_year": "연식 범위",
+    "filter_all": "전체",
+    "filter_apply": "필터 적용",
+    "filter_reset": "초기화",
+    "no_results": "필터 조건에 맞는 차량이 없습니다.",
+    "view_details": "상세 보기",
+    "request_title": "원하시는 차량을 찾지 못하셨나요?",
+    "request_subtitle": "차량 요청을 제출해 주시면 저희가 찾아드립니다.",
+    "request_name": "성함",
+    "request_email": "이메일 주소",
+    "request_phone": "전화번호",
+    "request_make": "원하시는 제조사",
+    "request_model": "원하시는 모델",
+    "request_budget": "예산 (€)",
+    "request_notes": "추가 메모",
+    "request_submit": "요청 제출",
+    "request_success": "감사합니다! 곧 연락드리겠습니다."
+  },
+  "vehicle": {
+    "year": "연식",
+    "mileage": "주행거리",
+    "fuel": "연료",
+    "transmission": "변속기",
+    "type": "차종",
+    "color": "색상",
+    "price": "가격",
+    "owners": "이전 소유자",
+    "service_history": "서비스 이력",
+    "warranty": "보증",
+    "registration": "등록일",
+    "description": "설명",
+    "features": "기능 및 사양",
+    "contact_btn": "이 차량에 대해 문의하기",
+    "gallery": "이미지 갤러리",
+    "km": "km",
+    "currency": "€"
+  },
+  "about": {
+    "title": "Daehan NRW Autos 소개",
+    "subtitle": "양질의 자동차 무역으로 한국과 유럽을 잇다",
+    "story_title": "우리의 이야기",
+    "story_text": "DAEHAN NRW TRADING은 독일과 한국에 깊은 뿌리를 둔 한국 국제 비즈니스 그룹입니다. 투명하고 신뢰할 수 있는 거래의 원칙 위에 설립되어, 고품질 유럽 차량을 발굴하여 아시아, 중동 및 전 세계 고객들과 연결하는 명성을 쌓아왔습니다.",
+    "values_title": "우리의 가치",
+    "value_1_title": "투명성",
+    "value_1_desc": "모든 차량은 이력, 상태 및 가격을 완전히 공개하여 판매됩니다.",
+    "value_2_title": "품질",
+    "value_2_desc": "재고에 등록하기 전 모든 차량을 꼼꼼히 검사합니다.",
+    "value_3_title": "신뢰",
+    "value_3_desc": "고객과의 장기적인 관계가 우리가 하는 모든 일의 핵심입니다.",
+    "offices_title": "사무소",
+    "germany_title": "독일 사무소",
+    "korea_title": "한국 사무소",
+    "cta": "오늘 문의하기"
+  },
+  "contact": {
+    "title": "문의하기",
+    "subtitle": "언제든지 도와드립니다 — 원하시는 방법으로 연락하세요",
+    "phone_de": "독일 전화",
+    "phone_kr": "한국 전화",
+    "email_label": "이메일",
+    "address_label": "주소",
+    "whatsapp": "WhatsApp",
+    "call": "전화하기",
+    "send_email": "이메일 보내기",
+    "form_title": "메시지 보내기",
+    "form_name": "성함",
+    "form_email": "이메일 주소",
+    "form_phone": "전화번호 (선택)",
+    "form_subject": "제목",
+    "form_message": "메시지",
+    "form_submit": "메시지 보내기",
+    "form_success": "감사합니다! 메시지가 수신되었습니다.",
+    "form_error": "모든 필수 항목을 입력해 주세요."
+  },
+  "footer": {
+    "tagline": "고품질 중고차, 전 세계로 수출.",
+    "links_title": "빠른 링크",
+    "contact_title": "문의",
+    "legal_title": "법적 고지",
+    "privacy": "개인정보 처리방침",
+    "business_reg": "사업자 등록번호:",
+    "copyright": "© 2025 DAEHAN NRW TRADING. 모든 권리 보유."
+  },
+  "lang": {
+    "de": "Deutsch",
+    "en": "English",
+    "ko": "한국어"
+  }
+}

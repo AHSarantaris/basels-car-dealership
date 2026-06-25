@@ -1,0 +1,154 @@
+{
+  "nav": {
+    "home": "Home",
+    "inventory": "Inventory",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "tagline": "Premium Used Cars from Germany",
+    "headline": "Your Trusted Partner for Quality European Vehicles",
+    "subheadline": "Serving customers across Germany, Asia, and the Middle East with transparent, professional automotive exports.",
+    "cta_inventory": "Browse Inventory",
+    "cta_contact": "Contact Us"
+  },
+  "featured": {
+    "title": "Featured Vehicles",
+    "subtitle": "Hand-picked selections from our current inventory",
+    "view_all": "View All Vehicles"
+  },
+  "new_arrivals": {
+    "title": "New Arrivals",
+    "subtitle": "Recently added to our inventory"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "We make buying your next car simple, wherever you are",
+    "pickup": {
+      "title": "Dealership Pickup",
+      "desc": "Collect your vehicle directly from our dealership in Düren, Germany."
+    },
+    "delivery": {
+      "title": "Vehicle Delivery",
+      "desc": "We arrange door-to-door delivery to your address within Germany."
+    },
+    "shipping": {
+      "title": "Nationwide Shipping",
+      "desc": "Fast and reliable transport to any location across Germany."
+    },
+    "export": {
+      "title": "International Export",
+      "desc": "Full export service to Korea, Asia, the Middle East, and beyond."
+    },
+    "cta": "Get in Touch"
+  },
+  "inventory": {
+    "title": "Vehicle Inventory",
+    "subtitle": "Browse our current selection of quality used cars",
+    "count_singular": "vehicle found",
+    "count_plural": "vehicles found",
+    "filter_btn": "Filters",
+    "sort_label": "Sort by",
+    "sort_price_asc": "Price (Low → High)",
+    "sort_price_desc": "Price (High → Low)",
+    "sort_year_desc": "Year (Newest First)",
+    "sort_year_asc": "Year (Oldest First)",
+    "sort_date_desc": "Date Added (Newest)",
+    "sort_date_asc": "Date Added (Oldest)",
+    "sort_mileage_asc": "Mileage (Low → High)",
+    "sort_mileage_desc": "Mileage (High → Low)",
+    "filter_title": "Filter Vehicles",
+    "filter_make": "Make",
+    "filter_type": "Vehicle Type",
+    "filter_fuel": "Fuel Type",
+    "filter_transmission": "Transmission",
+    "filter_price": "Price Range (€)",
+    "filter_year": "Year Range",
+    "filter_all": "All",
+    "filter_apply": "Apply Filters",
+    "filter_reset": "Reset",
+    "no_results": "No vehicles match your filters.",
+    "view_details": "View Details",
+    "request_title": "Can't find what you're looking for?",
+    "request_subtitle": "Submit a vehicle request and we'll source it for you.",
+    "request_name": "Your Name",
+    "request_email": "Email Address",
+    "request_phone": "Phone Number",
+    "request_make": "Desired Make",
+    "request_model": "Desired Model",
+    "request_budget": "Budget (€)",
+    "request_notes": "Additional Notes",
+    "request_submit": "Submit Request",
+    "request_success": "Thank you! We will be in touch shortly."
+  },
+  "vehicle": {
+    "year": "Year",
+    "mileage": "Mileage",
+    "fuel": "Fuel",
+    "transmission": "Transmission",
+    "type": "Vehicle Type",
+    "color": "Colour",
+    "price": "Price",
+    "owners": "Previous Owners",
+    "service_history": "Service History",
+    "warranty": "Warranty",
+    "registration": "Registration Date",
+    "description": "Description",
+    "features": "Features & Specifications",
+    "contact_btn": "Contact About This Vehicle",
+    "gallery": "Image Gallery",
+    "km": "km",
+    "currency": "€"
+  },
+  "about": {
+    "title": "About Daehan NRW Autos",
+    "subtitle": "Connecting Korea and Europe through quality automotive trade",
+    "story_title": "Our Story",
+    "story_text": "DAEHAN NRW TRADING is a Korean international business group with deep roots in both Germany and South Korea. Founded on the principle of transparent, trustworthy trade, we have built a reputation for sourcing high-quality European vehicles and connecting them with customers across Asia, the Middle East, and beyond.",
+    "values_title": "Our Values",
+    "value_1_title": "Transparency",
+    "value_1_desc": "Every vehicle is sold with full disclosure of history, condition, and pricing.",
+    "value_2_title": "Quality",
+    "value_2_desc": "We carefully inspect every vehicle before listing it in our inventory.",
+    "value_3_title": "Trust",
+    "value_3_desc": "Long-term relationships with our customers are at the heart of everything we do.",
+    "offices_title": "Our Offices",
+    "germany_title": "Germany Office",
+    "korea_title": "Korea Office",
+    "cta": "Contact Us Today"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We're here to help — reach out via your preferred channel",
+    "phone_de": "Germany Phone",
+    "phone_kr": "Korea Phone",
+    "email_label": "Email",
+    "address_label": "Address",
+    "whatsapp": "WhatsApp",
+    "call": "Call Now",
+    "send_email": "Send Email",
+    "form_title": "Send a Message",
+    "form_name": "Your Name",
+    "form_email": "Email Address",
+    "form_phone": "Phone Number (optional)",
+    "form_subject": "Subject",
+    "form_message": "Message",
+    "form_submit": "Send Message",
+    "form_success": "Thank you! Your message has been received.",
+    "form_error": "Please fill in all required fields."
+  },
+  "footer": {
+    "tagline": "Quality used cars, exported worldwide.",
+    "links_title": "Quick Links",
+    "contact_title": "Contact",
+    "legal_title": "Legal",
+    "privacy": "Privacy Policy",
+    "business_reg": "Business Registration:",
+    "copyright": "© 2025 DAEHAN NRW TRADING. All rights reserved."
+  },
+  "lang": {
+    "de": "Deutsch",
+    "en": "English",
+    "ko": "한국어"
+  }
+}

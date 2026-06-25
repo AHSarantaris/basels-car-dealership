@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Block private/utility paths (none for static site, but defensive)
+Disallow: /data/
+Disallow: /languages/
+
+Sitemap: https://dnrwautos.de/sitemap.xml
+Sitemap: https://dnrwautos.com/sitemap.xml
+Sitemap: https://dnrwautos.co.kr/sitemap.xml

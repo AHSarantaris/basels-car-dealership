@@ -1,0 +1,154 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "inventory": "Fahrzeuge",
+    "about": "Über uns",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "tagline": "Premium Gebrauchtwagen aus Deutschland",
+    "headline": "Ihr vertrauenswürdiger Partner für qualitativ hochwertige Fahrzeuge",
+    "subheadline": "Wir bedienen Kunden in Deutschland, Asien und dem Nahen Osten mit transparentem, professionellem Fahrzeugexport.",
+    "cta_inventory": "Fahrzeuge ansehen",
+    "cta_contact": "Kontakt aufnehmen"
+  },
+  "featured": {
+    "title": "Ausgewählte Fahrzeuge",
+    "subtitle": "Handverlesene Auswahl aus unserem aktuellen Bestand",
+    "view_all": "Alle Fahrzeuge ansehen"
+  },
+  "new_arrivals": {
+    "title": "Neuzugänge",
+    "subtitle": "Kürzlich zu unserem Bestand hinzugefügt"
+  },
+  "services": {
+    "title": "Unsere Leistungen",
+    "subtitle": "Wir machen den Kauf Ihres nächsten Autos einfach – egal wo Sie sind",
+    "pickup": {
+      "title": "Abholung beim Händler",
+      "desc": "Holen Sie Ihr Fahrzeug direkt bei unserem Händler in Düren, Deutschland ab."
+    },
+    "delivery": {
+      "title": "Fahrzeuglieferung",
+      "desc": "Wir organisieren die Haustürlieferung an Ihre Adresse in Deutschland."
+    },
+    "shipping": {
+      "title": "Deutschlandweiter Versand",
+      "desc": "Schneller und zuverlässiger Transport an jeden Ort in Deutschland."
+    },
+    "export": {
+      "title": "Internationaler Export",
+      "desc": "Vollständiger Exportservice nach Korea, Asien, den Nahen Osten und darüber hinaus."
+    },
+    "cta": "Kontakt aufnehmen"
+  },
+  "inventory": {
+    "title": "Fahrzeugbestand",
+    "subtitle": "Durchsuchen Sie unsere aktuelle Auswahl an Qualitäts-Gebrauchtwagen",
+    "count_singular": "Fahrzeug gefunden",
+    "count_plural": "Fahrzeuge gefunden",
+    "filter_btn": "Filter",
+    "sort_label": "Sortieren nach",
+    "sort_price_asc": "Preis (günstig → teuer)",
+    "sort_price_desc": "Preis (teuer → günstig)",
+    "sort_year_desc": "Jahr (neueste zuerst)",
+    "sort_year_asc": "Jahr (älteste zuerst)",
+    "sort_date_desc": "Hinzugefügt (neueste)",
+    "sort_date_asc": "Hinzugefügt (älteste)",
+    "sort_mileage_asc": "Kilometerstand (niedrig → hoch)",
+    "sort_mileage_desc": "Kilometerstand (hoch → niedrig)",
+    "filter_title": "Fahrzeuge filtern",
+    "filter_make": "Marke",
+    "filter_type": "Fahrzeugtyp",
+    "filter_fuel": "Kraftstoff",
+    "filter_transmission": "Getriebe",
+    "filter_price": "Preisbereich (€)",
+    "filter_year": "Baujahr",
+    "filter_all": "Alle",
+    "filter_apply": "Filter anwenden",
+    "filter_reset": "Zurücksetzen",
+    "no_results": "Keine Fahrzeuge entsprechen Ihren Filtern.",
+    "view_details": "Details anzeigen",
+    "request_title": "Nicht gefunden, was Sie suchen?",
+    "request_subtitle": "Stellen Sie eine Fahrzeuganfrage und wir beschaffen es für Sie.",
+    "request_name": "Ihr Name",
+    "request_email": "E-Mail-Adresse",
+    "request_phone": "Telefonnummer",
+    "request_make": "Gewünschte Marke",
+    "request_model": "Gewünschtes Modell",
+    "request_budget": "Budget (€)",
+    "request_notes": "Weitere Anmerkungen",
+    "request_submit": "Anfrage senden",
+    "request_success": "Vielen Dank! Wir werden uns in Kürze bei Ihnen melden."
+  },
+  "vehicle": {
+    "year": "Baujahr",
+    "mileage": "Kilometerstand",
+    "fuel": "Kraftstoff",
+    "transmission": "Getriebe",
+    "type": "Fahrzeugtyp",
+    "color": "Farbe",
+    "price": "Preis",
+    "owners": "Vorbesitzer",
+    "service_history": "Servicehistorie",
+    "warranty": "Garantie",
+    "registration": "Erstzulassung",
+    "description": "Beschreibung",
+    "features": "Ausstattung & Spezifikationen",
+    "contact_btn": "Über dieses Fahrzeug anfragen",
+    "gallery": "Bildergalerie",
+    "km": "km",
+    "currency": "€"
+  },
+  "about": {
+    "title": "Über Daehan NRW Autos",
+    "subtitle": "Korea und Europa durch hochwertigen Fahrzeughandel verbinden",
+    "story_title": "Unsere Geschichte",
+    "story_text": "DAEHAN NRW TRADING ist eine koreanische internationale Unternehmensgruppe mit starken Wurzeln in Deutschland und Südkorea. Gegründet auf dem Prinzip des transparenten, vertrauenswürdigen Handels, haben wir uns einen Ruf für die Beschaffung hochwertiger europäischer Fahrzeuge und deren Vermittlung an Kunden in ganz Asien, dem Nahen Osten und darüber hinaus erarbeitet.",
+    "values_title": "Unsere Werte",
+    "value_1_title": "Transparenz",
+    "value_1_desc": "Jedes Fahrzeug wird mit vollständiger Offenlegung von Historie, Zustand und Preis verkauft.",
+    "value_2_title": "Qualität",
+    "value_2_desc": "Wir inspizieren jedes Fahrzeug sorgfältig, bevor es in unseren Bestand aufgenommen wird.",
+    "value_3_title": "Vertrauen",
+    "value_3_desc": "Langfristige Beziehungen zu unseren Kunden sind das Herzstück unseres Handelns.",
+    "offices_title": "Unsere Standorte",
+    "germany_title": "Deutschland",
+    "korea_title": "Korea",
+    "cta": "Kontakt aufnehmen"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Wir sind für Sie da – nehmen Sie über Ihren bevorzugten Kanal Kontakt auf",
+    "phone_de": "Telefon Deutschland",
+    "phone_kr": "Telefon Korea",
+    "email_label": "E-Mail",
+    "address_label": "Adresse",
+    "whatsapp": "WhatsApp",
+    "call": "Jetzt anrufen",
+    "send_email": "E-Mail senden",
+    "form_title": "Nachricht senden",
+    "form_name": "Ihr Name",
+    "form_email": "E-Mail-Adresse",
+    "form_phone": "Telefonnummer (optional)",
+    "form_subject": "Betreff",
+    "form_message": "Nachricht",
+    "form_submit": "Nachricht senden",
+    "form_success": "Vielen Dank! Ihre Nachricht wurde erhalten.",
+    "form_error": "Bitte füllen Sie alle Pflichtfelder aus."
+  },
+  "footer": {
+    "tagline": "Qualitäts-Gebrauchtwagen, weltweit exportiert.",
+    "links_title": "Schnelllinks",
+    "contact_title": "Kontakt",
+    "legal_title": "Rechtliches",
+    "privacy": "Datenschutzerklärung",
+    "business_reg": "Handelsregisternummer:",
+    "copyright": "© 2025 DAEHAN NRW TRADING. Alle Rechte vorbehalten."
+  },
+  "lang": {
+    "de": "Deutsch",
+    "en": "English",
+    "ko": "한국어"
+  }
+}
