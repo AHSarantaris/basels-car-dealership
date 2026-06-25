@@ -1,0 +1,136 @@
+[
+  {
+    "id": 1,
+    "featured": true,
+    "make": "BMW",
+    "model": "118d",
+    "year": 2018,
+    "price": 8900,
+    "mileage": 120000,
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "vehicleType": "Sedan",
+    "color": "Black",
+    "description": "Well maintained vehicle with excellent value and service records.",
+    "dateAdded": "2025-04-12",
+    "images": [
+      "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["AC", "Airbags", "Parking Sensor", "Bluetooth"],
+    "owners": 2,
+    "serviceHistory": "Full service history",
+    "warranty": "Available on request"
+  },
+  {
+    "id": 2,
+    "featured": true,
+    "make": "Audi",
+    "model": "A4",
+    "year": 2016,
+    "price": 10450,
+    "mileage": 143000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "vehicleType": "Sedan",
+    "color": "Silver",
+    "description": "Comfort-focused premium sedan with recent maintenance.",
+    "dateAdded": "2025-05-02",
+    "images": [
+      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["Navigation", "Leather Seats", "Parking Camera"],
+    "owners": 1,
+    "serviceHistory": "Partial service history",
+    "warranty": "6 months available"
+  },
+  {
+    "id": 3,
+    "featured": true,
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2020,
+    "price": 12990,
+    "mileage": 76000,
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "vehicleType": "Hatchback",
+    "color": "Blue",
+    "description": "Efficient and modern hatchback in excellent condition.",
+    "dateAdded": "2025-06-11",
+    "images": [
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["AC", "Bluetooth", "Lane Assist"],
+    "owners": 1,
+    "serviceHistory": "Full service history",
+    "warranty": "12 months available"
+  },
+  {
+    "id": 4,
+    "featured": false,
+    "make": "Mercedes-Benz",
+    "model": "C 220",
+    "year": 2017,
+    "price": 13950,
+    "mileage": 98000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "vehicleType": "Sedan",
+    "color": "White",
+    "description": "Elegant and comfortable executive sedan with premium trim.",
+    "dateAdded": "2025-02-18",
+    "images": [
+      "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["Panoramic Roof", "Leather Seats", "Adaptive Cruise"],
+    "owners": 2,
+    "serviceHistory": "Full service history",
+    "warranty": "Available on request"
+  },
+  {
+    "id": 5,
+    "featured": false,
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2019,
+    "price": 11120,
+    "mileage": 86000,
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "vehicleType": "Sedan",
+    "color": "Grey",
+    "description": "Reliable hybrid with low running costs and strong fuel economy.",
+    "dateAdded": "2025-03-21",
+    "images": [
+      "https://images.unsplash.com/photo-1549399534-b57c4f3c0c13?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["Hybrid", "AC", "Parking Sensor"],
+    "owners": 1,
+    "serviceHistory": "Full service history",
+    "warranty": "12 months available"
+  },
+  {
+    "id": 6,
+    "featured": false,
+    "make": "Ford",
+    "model": "Focus",
+    "year": 2015,
+    "price": 6750,
+    "mileage": 158000,
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "vehicleType": "Hatchback",
+    "color": "Red",
+    "description": "Budget-friendly practical vehicle with strong everyday usability.",
+    "dateAdded": "2024-11-14",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["AC", "Bluetooth", "Electric Windows"],
+    "owners": 3,
+    "serviceHistory": "Basic history",
+    "warranty": "Not available"
+  }
+]
