@@ -296,7 +296,8 @@ h6 {
   right: 0;
   z-index: 1000;
   height: var(--nav-height);
-  background: var(--gradient-metallic);
+  /* background: var(--gradient-metallic); */
+  background: white;
   border-bottom: 1px solid rgba(240, 197, 65, 0.15);
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
   transition: box-shadow var(--transition-base);
@@ -316,6 +317,7 @@ h6 {
 .navbar__logo {
   display: flex;
   align-items: center;
+  /* align-items: flex-end; */
   gap: var(--space-sm);
   text-decoration: none;
 }
@@ -342,9 +344,12 @@ h6 {
 }
 
 .navbar__logo-name {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-extrabold);
-  color: var(--color-white);
+  /* font-size: var(--font-size-lg); */
+  font-size: var(--font-size-2xl);
+  /* font-weight: var(--font-weight-extrabold); */
+  font-weight: var(--font-weight-medium);
+  /* color: var(--color-white); */
+  color: black;
   letter-spacing: -0.02em;
 }
 
@@ -363,7 +368,8 @@ h6 {
 }
 
 .navbar__link {
-  color: rgba(255, 255, 255, 0.82);
+  /* color: rgba(255, 255, 255, 0.82); */
+  color: black;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   padding: var(--space-sm) var(--space-md);
@@ -375,8 +381,10 @@ h6 {
 
 .navbar__link:hover,
 .navbar__link--active {
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.1);
+  /* color: var(--color-white); */
+  color: black;
+  /* background: rgba(255, 255, 255, 0.1); */
+  background: var(--color-border-light);
 }
 
 .navbar__link--active::after {
@@ -402,8 +410,10 @@ h6 {
   display: flex;
   align-items: center;
   gap: 2px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  /* background: rgba(255, 255, 255, 0.08); */
+  background: rgba(0, 0, 0, 0.08);
+  /* border: 1px solid rgba(255, 255, 255, 0.12); */
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: var(--radius-full);
   padding: 3px;
 }
@@ -413,7 +423,8 @@ h6 {
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: rgba(255, 255, 255, 0.65);
+  /* color: rgba(255, 255, 255, 0.65); */
+  color: black;
   background: none;
   border: none;
   cursor: pointer;
@@ -422,14 +433,17 @@ h6 {
 }
 
 .lang-switcher__btn:hover {
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.1);
+  /* color: var(--color-white); */
+  color: black;
+  /* background: rgba(255, 255, 255, 0.1); */
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .lang-switcher__btn--active {
-  background: var(--gradient-accent);
+  background: var(--gradient-accent) !important;
   color: var(--color-primary);
   box-shadow: 0 2px 8px rgba(240, 197, 65, 0.4);
+  cursor: default;
 }
 
 /* Mobile nav toggle */
@@ -455,7 +469,8 @@ h6 {
 .navbar__toggle span {
   display: block;
   height: 2px;
-  background: var(--color-white);
+  /* background: var(--color-white); */
+  background: black;
   border-radius: 2px;
   transition: transform var(--transition-base), opacity var(--transition-fast);
 }
@@ -670,7 +685,7 @@ h6 {
 /* ===== HERO SECTION ===== */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 90vh;
   display: flex;
   align-items: center;
   background: var(--gradient-hero);
@@ -806,44 +821,6 @@ h6 {
   }
 }
 
-/* Hero stats bar */
-.hero__stats {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: var(--space-lg) 0;
-}
-
-.hero__stats-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4xl);
-  flex-wrap: wrap;
-}
-
-.hero__stat {
-  text-align: center;
-}
-
-.hero__stat-value {
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-extrabold);
-  color: var(--color-accent);
-  display: block;
-}
-
-.hero__stat-label {
-  font-size: var(--font-size-xs);
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 /* ===== VEHICLE CARD (Inventory + Homepage) ===== */
 .vehicle-card {
@@ -2251,9 +2228,6 @@ h6 {
     max-width: 320px;
   }
 
-  .hero__stats-inner {
-    gap: var(--space-xl);
-  }
 
   .services-grid {
     grid-template-columns: 1fr 1fr;
@@ -2303,7 +2277,7 @@ h6 {
   }
 
   .hero {
-    min-height: 100svh;
+    min-height: 90svh;
   }
 
   .services-grid {
@@ -2318,9 +2292,6 @@ h6 {
     padding: var(--space-sm);
   }
 
-  .hero__stats-inner {
-    gap: var(--space-lg);
-  }
 
   .inventory-card__carousel {
     height: 220px;
