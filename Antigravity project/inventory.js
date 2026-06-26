@@ -19,15 +19,16 @@
   const modal       = document.getElementById('vehicle-modal');
   const modalOverlay = document.getElementById('vehicle-modal-overlay');
 
-  // Filter inputs
-  const fMake    = document.getElementById('f-make');
-  const fType    = document.getElementById('f-type');
-  const fFuel    = document.getElementById('f-fuel');
-  const fTrans   = document.getElementById('f-transmission');
-  const fPriceMin = document.getElementById('f-price-min');
-  const fPriceMax = document.getElementById('f-price-max');
-  const fYearMin  = document.getElementById('f-year-min');
-  const fYearMax  = document.getElementById('f-year-max');
+  // Filter inputs & containers
+  const fMakeContainer  = document.getElementById('f-make-container');
+  const fTypeContainer  = document.getElementById('f-type-container');
+  const fFuelContainer  = document.getElementById('f-fuel-container');
+  const fTransContainer = document.getElementById('f-transmission-container');
+  const fPriceMin       = document.getElementById('f-price-min');
+  const fPriceMax       = document.getElementById('f-price-max');
+  const fYearMin        = document.getElementById('f-year-min');
+  const fYearMax        = document.getElementById('f-year-max');
+  const fMileageMax     = document.getElementById('f-mileage-max');
 
   // ── Load data ─────────────────────────────────────────────────────────────────
   async function loadInventory() {
@@ -50,55 +51,92 @@
     }
   }
 
-  // ── Populate select options dynamically ───────────────────────────────────────
+  // Helper to get checked values
+  function getSelectedCheckboxes(container) {
+    if (!container) return [];
+    return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+  }
+
+  // Helper to populate checkbox list
+  function fillCheckboxList(container, options, namePrefix, selectedValues = []) {
+    container.innerHTML = options.map((opt, index) => {
+      const isChecked = selectedValues.includes(opt) ? 'checked' : '';
+      const id = `cb-${namePrefix}-${index}`;
+      return `
+        <label class="filter-checkbox-label" for="${id}">
+          <input type="checkbox" id="${id}" name="${namePrefix}" value="${opt}" ${isChecked} />
+          <span>${opt}</span>
+        </label>
+      `;
+    }).join('');
+
+    // Bind change listener to new checkboxes
+    container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', applyFiltersAndSort);
+    });
+  }
+
+  // ── Populate checkboxes dynamically ──────────────────────────────────────────
   function populateFilterOptions() {
-    if (!fMake || !fType || !fFuel || !fTrans) return;
+    if (!fMakeContainer || !fTypeContainer || !fFuelContainer || !fTransContainer) return;
 
     const makes = [...new Set(allVehicles.map(v => v.make))].sort();
     const types = [...new Set(allVehicles.map(v => v.vehicleType).filter(Boolean))].sort();
     const fuels = [...new Set(allVehicles.map(v => v.fuel))].sort();
     const transmissions = [...new Set(allVehicles.map(v => v.transmission))].sort();
 
-    function fillSelect(el, options, allText = 'All') {
-      const current = el.value;
-      el.innerHTML = `<option value="">${allText}</option>`;
-      options.forEach(o => {
-        const opt = document.createElement('option');
-        opt.value = o;
-        opt.textContent = o;
-        el.appendChild(opt);
-      });
-      el.value = current;
-    }
+    const selectedMakes = getSelectedCheckboxes(fMakeContainer);
+    const selectedTypes = getSelectedCheckboxes(fTypeContainer);
+    const selectedFuels = getSelectedCheckboxes(fFuelContainer);
+    const selectedTrans = getSelectedCheckboxes(fTransContainer);
 
-    fillSelect(fMake, makes, i18n_t('inventory.filter_all'));
-    fillSelect(fType, types, i18n_t('inventory.filter_all'));
-    fillSelect(fFuel, fuels, i18n_t('inventory.filter_all'));
-    fillSelect(fTrans, transmissions, i18n_t('inventory.filter_all'));
+    fillCheckboxList(fMakeContainer, makes, 'make', selectedMakes);
+    fillCheckboxList(fTypeContainer, types, 'type', selectedTypes);
+    fillCheckboxList(fFuelContainer, fuels, 'fuel', selectedFuels);
+    fillCheckboxList(fTransContainer, transmissions, 'trans', selectedTrans);
   }
 
   function i18n_t(key) {
     return (window.i18n && window.i18n.t) ? window.i18n.t(key) : key.split('.').pop();
   }
 
+  function updateSliderLabels() {
+    const pMinLabel = document.getElementById('price-min-val');
+    const pMaxLabel = document.getElementById('price-max-val');
+    const yMinLabel = document.getElementById('year-min-val');
+    const yMaxLabel = document.getElementById('year-max-val');
+    const mMaxLabel = document.getElementById('mileage-max-val');
+
+    if (pMinLabel && fPriceMin) pMinLabel.textContent = Number(fPriceMin.value).toLocaleString();
+    if (pMaxLabel && fPriceMax) pMaxLabel.textContent = Number(fPriceMax.value).toLocaleString();
+    if (yMinLabel && fYearMin) yMinLabel.textContent = fYearMin.value;
+    if (yMaxLabel && fYearMax) yMaxLabel.textContent = fYearMax.value;
+    if (mMaxLabel && fMileageMax) mMaxLabel.textContent = Number(fMileageMax.value).toLocaleString();
+  }
+
   // ── Filter & Sort ─────────────────────────────────────────────────────────────
   function applyFiltersAndSort() {
-    const make     = fMake  ? fMake.value  : '';
-    const type     = fType  ? fType.value  : '';
-    const fuel     = fFuel  ? fFuel.value  : '';
-    const trans    = fTrans ? fTrans.value : '';
+    const selectedMakes = getSelectedCheckboxes(fMakeContainer);
+    const selectedTypes = getSelectedCheckboxes(fTypeContainer);
+    const selectedFuels = getSelectedCheckboxes(fFuelContainer);
+    const selectedTrans = getSelectedCheckboxes(fTransContainer);
+
     const priceMin = fPriceMin && fPriceMin.value ? Number(fPriceMin.value) : 0;
     const priceMax = fPriceMax && fPriceMax.value ? Number(fPriceMax.value) : Infinity;
     const yearMin  = fYearMin  && fYearMin.value  ? Number(fYearMin.value)  : 0;
     const yearMax  = fYearMax  && fYearMax.value  ? Number(fYearMax.value)  : 9999;
+    const mileageMax = fMileageMax && fMileageMax.value ? Number(fMileageMax.value) : Infinity;
+
+    updateSliderLabels();
 
     filtered = allVehicles.filter(v =>
-      (!make  || v.make === make) &&
-      (!type  || v.vehicleType === type) &&
-      (!fuel  || v.fuel === fuel) &&
-      (!trans || v.transmission === trans) &&
+      (selectedMakes.length === 0 || selectedMakes.includes(v.make)) &&
+      (selectedTypes.length === 0 || selectedTypes.includes(v.vehicleType)) &&
+      (selectedFuels.length === 0 || selectedFuels.includes(v.fuel)) &&
+      (selectedTrans.length === 0 || selectedTrans.includes(v.transmission)) &&
       v.price >= priceMin && v.price <= priceMax &&
-      v.year  >= yearMin  && v.year  <= yearMax
+      v.year  >= yearMin  && v.year  <= yearMax &&
+      v.mileage <= mileageMax
     );
 
     // Sort
@@ -374,17 +412,23 @@
 
   // ── Reset filters ─────────────────────────────────────────────────────────────
   function resetFilters() {
-    [fMake, fType, fFuel, fTrans].forEach(el => { if (el) el.value = ''; });
-    [fPriceMin, fPriceMax, fYearMin, fYearMax].forEach(el => { if (el) el.value = ''; });
+    [fMakeContainer, fTypeContainer, fFuelContainer, fTransContainer].forEach(container => {
+      if (container) {
+        container.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      }
+    });
+    if (fPriceMin) fPriceMin.value = fPriceMin.min || 0;
+    if (fPriceMax) fPriceMax.value = fPriceMax.max || 30000;
+    if (fYearMin) fYearMin.value = fYearMin.min || 2010;
+    if (fYearMax) fYearMax.value = fYearMax.max || 2026;
+    if (fMileageMax) fMileageMax.value = fMileageMax.max || 200000;
     applyFiltersAndSort();
   }
 
   // ── Bind events ───────────────────────────────────────────────────────────────
   function bindEvents() {
-    [fMake, fType, fFuel, fTrans, sortEl].forEach(el => {
-      if (el) el.addEventListener('change', applyFiltersAndSort);
-    });
-    [fPriceMin, fPriceMax, fYearMin, fYearMax].forEach(el => {
+    if (sortEl) sortEl.addEventListener('change', applyFiltersAndSort);
+    [fPriceMin, fPriceMax, fYearMin, fYearMax, fMileageMax].forEach(el => {
       if (el) el.addEventListener('input', applyFiltersAndSort);
     });
     if (resetBtn) resetBtn.addEventListener('click', resetFilters);
