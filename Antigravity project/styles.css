@@ -1129,6 +1129,12 @@ h6 {
   font-size: 0.8rem;
 }
 
+.range-inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 .filter-checkbox-list {
   display: flex;
   flex-direction: column;

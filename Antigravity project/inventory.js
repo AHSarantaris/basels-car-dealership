@@ -10,25 +10,24 @@
   let currentLang = 'en';
 
   // DOM refs
-  const listEl      = document.getElementById('inventory-list');
-  const countEl     = document.getElementById('inventory-count');
-  const sortEl      = document.getElementById('sort-select');
+  const listEl = document.getElementById('inventory-list');
+  const countEl = document.getElementById('inventory-count');
+  const sortEl = document.getElementById('sort-select');
   const filterPanel = document.getElementById('filter-panel');
   const filterToggle = document.getElementById('filter-toggle');
-  const resetBtn    = document.getElementById('filter-reset');
-  const modal       = document.getElementById('vehicle-modal');
+  const resetBtn = document.getElementById('filter-reset');
+  const modal = document.getElementById('vehicle-modal');
   const modalOverlay = document.getElementById('vehicle-modal-overlay');
 
   // Filter inputs & containers
-  const fMakeContainer  = document.getElementById('f-make-container');
-  const fTypeContainer  = document.getElementById('f-type-container');
-  const fFuelContainer  = document.getElementById('f-fuel-container');
+  const fMakeContainer = document.getElementById('f-make-container');
+  const fTypeContainer = document.getElementById('f-type-container');
+  const fFuelContainer = document.getElementById('f-fuel-container');
   const fTransContainer = document.getElementById('f-transmission-container');
-  const fPriceMin       = document.getElementById('f-price-min');
-  const fPriceMax       = document.getElementById('f-price-max');
-  const fYearMin        = document.getElementById('f-year-min');
-  const fYearMax        = document.getElementById('f-year-max');
-  const fMileageMax     = document.getElementById('f-mileage-max');
+  const fPriceMin = document.getElementById('f-price-min');
+  const fPriceMax = document.getElementById('f-price-max');
+  const fYearMin = document.getElementById('f-year-min');
+  const fYearMax = document.getElementById('f-year-max');
 
   // ── Load data ─────────────────────────────────────────────────────────────────
   async function loadInventory() {
@@ -100,20 +99,6 @@
     return (window.i18n && window.i18n.t) ? window.i18n.t(key) : key.split('.').pop();
   }
 
-  function updateSliderLabels() {
-    const pMinLabel = document.getElementById('price-min-val');
-    const pMaxLabel = document.getElementById('price-max-val');
-    const yMinLabel = document.getElementById('year-min-val');
-    const yMaxLabel = document.getElementById('year-max-val');
-    const mMaxLabel = document.getElementById('mileage-max-val');
-
-    if (pMinLabel && fPriceMin) pMinLabel.textContent = Number(fPriceMin.value).toLocaleString();
-    if (pMaxLabel && fPriceMax) pMaxLabel.textContent = Number(fPriceMax.value).toLocaleString();
-    if (yMinLabel && fYearMin) yMinLabel.textContent = fYearMin.value;
-    if (yMaxLabel && fYearMax) yMaxLabel.textContent = fYearMax.value;
-    if (mMaxLabel && fMileageMax) mMaxLabel.textContent = Number(fMileageMax.value).toLocaleString();
-  }
-
   // ── Filter & Sort ─────────────────────────────────────────────────────────────
   function applyFiltersAndSort() {
     const selectedMakes = getSelectedCheckboxes(fMakeContainer);
@@ -123,11 +108,8 @@
 
     const priceMin = fPriceMin && fPriceMin.value ? Number(fPriceMin.value) : 0;
     const priceMax = fPriceMax && fPriceMax.value ? Number(fPriceMax.value) : Infinity;
-    const yearMin  = fYearMin  && fYearMin.value  ? Number(fYearMin.value)  : 0;
-    const yearMax  = fYearMax  && fYearMax.value  ? Number(fYearMax.value)  : 9999;
-    const mileageMax = fMileageMax && fMileageMax.value ? Number(fMileageMax.value) : Infinity;
-
-    updateSliderLabels();
+    const yearMin = fYearMin && fYearMin.value ? Number(fYearMin.value) : 0;
+    const yearMax = fYearMax && fYearMax.value ? Number(fYearMax.value) : 9999;
 
     filtered = allVehicles.filter(v =>
       (selectedMakes.length === 0 || selectedMakes.includes(v.make)) &&
@@ -135,23 +117,22 @@
       (selectedFuels.length === 0 || selectedFuels.includes(v.fuel)) &&
       (selectedTrans.length === 0 || selectedTrans.includes(v.transmission)) &&
       v.price >= priceMin && v.price <= priceMax &&
-      v.year  >= yearMin  && v.year  <= yearMax &&
-      v.mileage <= mileageMax
+      v.year >= yearMin && v.year <= yearMax
     );
 
     // Sort
     const sortVal = sortEl ? sortEl.value : 'date_desc';
     filtered.sort((a, b) => {
       switch (sortVal) {
-        case 'price_asc':    return a.price - b.price;
-        case 'price_desc':   return b.price - a.price;
-        case 'year_desc':    return b.year - a.year;
-        case 'year_asc':     return a.year - b.year;
-        case 'mileage_asc':  return a.mileage - b.mileage;
+        case 'price_asc': return a.price - b.price;
+        case 'price_desc': return b.price - a.price;
+        case 'year_desc': return b.year - a.year;
+        case 'year_asc': return a.year - b.year;
+        case 'mileage_asc': return a.mileage - b.mileage;
         case 'mileage_desc': return b.mileage - a.mileage;
-        case 'date_asc':     return new Date(a.dateAdded) - new Date(b.dateAdded);
+        case 'date_asc': return new Date(a.dateAdded) - new Date(b.dateAdded);
         case 'date_desc':
-        default:             return new Date(b.dateAdded) - new Date(a.dateAdded);
+        default: return new Date(b.dateAdded) - new Date(a.dateAdded);
       }
     });
 
@@ -300,23 +281,23 @@
     // Thumbnails
     const thumbs = images.length > 1 ? `
       <div class="modal__gallery-thumbs">
-        ${images.map((src, i) => `<img src="${src}" alt="Thumbnail ${i+1}" class="modal__thumb${i === 0 ? ' active' : ''}" data-thumb-idx="${i}" />`).join('')}
+        ${images.map((src, i) => `<img src="${src}" alt="Thumbnail ${i + 1}" class="modal__thumb${i === 0 ? ' active' : ''}" data-thumb-idx="${i}" />`).join('')}
       </div>
     ` : '';
 
     // Specs grid
     const t = key => i18n_t(`vehicle.${key}`);
     const specs = [
-      { label: t('year'),         value: vehicle.year },
-      { label: t('mileage'),      value: mileage },
-      { label: t('fuel'),         value: vehicle.fuel },
+      { label: t('year'), value: vehicle.year },
+      { label: t('mileage'), value: mileage },
+      { label: t('fuel'), value: vehicle.fuel },
       { label: t('transmission'), value: vehicle.transmission },
-      { label: t('type'),         value: vehicle.vehicleType || '—' },
-      { label: t('color'),        value: vehicle.color || '—' },
+      { label: t('type'), value: vehicle.vehicleType || '—' },
+      { label: t('color'), value: vehicle.color || '—' },
       { label: t('registration'), value: vehicle.registrationDate || '—' },
-      { label: t('owners'),       value: vehicle.owners != null ? vehicle.owners : '—' },
+      { label: t('owners'), value: vehicle.owners != null ? vehicle.owners : '—' },
       { label: t('service_history'), value: vehicle.serviceHistory || '—' },
-      { label: t('warranty'),     value: vehicle.warranty || '—' },
+      { label: t('warranty'), value: vehicle.warranty || '—' },
     ];
 
     const specsHtml = specs.map(s => `
@@ -376,7 +357,7 @@
     `;
 
     // Gallery navigation
-    const modalImgs  = modal.querySelectorAll('.modal__gallery-img');
+    const modalImgs = modal.querySelectorAll('.modal__gallery-img');
     const modalThumbs = modal.querySelectorAll('.modal__thumb');
     const prevBtn = modal.querySelector('.carousel-btn--prev');
     const nextBtn = modal.querySelector('.carousel-btn--next');
@@ -417,18 +398,14 @@
         container.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
       }
     });
-    if (fPriceMin) fPriceMin.value = fPriceMin.min || 0;
-    if (fPriceMax) fPriceMax.value = fPriceMax.max || 30000;
-    if (fYearMin) fYearMin.value = fYearMin.min || 2010;
-    if (fYearMax) fYearMax.value = fYearMax.max || 2026;
-    if (fMileageMax) fMileageMax.value = fMileageMax.max || 200000;
+    [fPriceMin, fPriceMax, fYearMin, fYearMax].forEach(el => { if (el) el.value = ''; });
     applyFiltersAndSort();
   }
 
   // ── Bind events ───────────────────────────────────────────────────────────────
   function bindEvents() {
     if (sortEl) sortEl.addEventListener('change', applyFiltersAndSort);
-    [fPriceMin, fPriceMax, fYearMin, fYearMax, fMileageMax].forEach(el => {
+    [fPriceMin, fPriceMax, fYearMin, fYearMax].forEach(el => {
       if (el) el.addEventListener('input', applyFiltersAndSort);
     });
     if (resetBtn) resetBtn.addEventListener('click', resetFilters);

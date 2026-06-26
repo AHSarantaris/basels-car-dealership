@@ -145,54 +145,39 @@
 
             <div class="filter-group">
               <span class="filter-group__label" data-i18n="inventory.filter_type">Vehicle Type</span>
-              <div id="f-type-container" class="filter-checkbox-list" role="group" aria-label="Filter by vehicle type"></div>
+              <div id="f-type-container" class="filter-checkbox-list" role="group" aria-label="Filter by vehicle type">
+              </div>
             </div>
 
             <div class="filter-group">
               <span class="filter-group__label" data-i18n="inventory.filter_fuel">Fuel Type</span>
-              <div id="f-fuel-container" class="filter-checkbox-list" role="group" aria-label="Filter by fuel type"></div>
+              <div id="f-fuel-container" class="filter-checkbox-list" role="group" aria-label="Filter by fuel type">
+              </div>
             </div>
 
             <div class="filter-group">
               <span class="filter-group__label" data-i18n="inventory.filter_transmission">Transmission</span>
-              <div id="f-transmission-container" class="filter-checkbox-list" role="group" aria-label="Filter by transmission"></div>
+              <div id="f-transmission-container" class="filter-checkbox-list" role="group"
+                aria-label="Filter by transmission"></div>
             </div>
 
             <div class="filter-group">
-              <span class="filter-group__label" data-i18n="inventory.filter_price">Price Range (€)</span>
-              <div class="slider-group">
-                <div class="slider-item">
-                  <div class="slider-label">Min: €<span id="price-min-val">0</span></div>
-                  <input type="range" id="f-price-min" class="filter-slider" min="0" max="30000" step="500" value="0" aria-label="Minimum price" />
-                </div>
-                <div class="slider-item">
-                  <div class="slider-label">Max: €<span id="price-max-val">30,000</span></div>
-                  <input type="range" id="f-price-max" class="filter-slider" min="0" max="30000" step="500" value="30000" aria-label="Maximum price" />
-                </div>
+              <label class="filter-group__label" data-i18n="inventory.filter_price">Price Range (€)</label>
+              <div class="range-inputs">
+                <input type="number" id="f-price-min" class="filter-input" placeholder="Min €" min="0" step="500"
+                  aria-label="Minimum price" />
+                <input type="number" id="f-price-max" class="filter-input" placeholder="Max €" min="0" step="500"
+                  aria-label="Maximum price" />
               </div>
             </div>
 
             <div class="filter-group">
-              <span class="filter-group__label" data-i18n="inventory.filter_year">Year Range</span>
-              <div class="slider-group">
-                <div class="slider-item">
-                  <div class="slider-label">From: <span id="year-min-val">2010</span></div>
-                  <input type="range" id="f-year-min" class="filter-slider" min="2010" max="2026" step="1" value="2010" aria-label="Minimum year" />
-                </div>
-                <div class="slider-item">
-                  <div class="slider-label">To: <span id="year-max-val">2026</span></div>
-                  <input type="range" id="f-year-max" class="filter-slider" min="2010" max="2026" step="1" value="2026" aria-label="Maximum year" />
-                </div>
-              </div>
-            </div>
-
-            <div class="filter-group">
-              <span class="filter-group__label">Max Mileage (km)</span>
-              <div class="slider-group">
-                <div class="slider-item">
-                  <div class="slider-label">Max: <span id="mileage-max-val">200,000</span> km</div>
-                  <input type="range" id="f-mileage-max" class="filter-slider" min="0" max="200000" step="5000" value="200000" aria-label="Maximum mileage" />
-                </div>
+              <label class="filter-group__label" data-i18n="inventory.filter_year">Year Range</label>
+              <div class="range-inputs">
+                <input type="number" id="f-year-min" class="filter-input" placeholder="From" min="1990" max="2025"
+                  aria-label="Minimum year" />
+                <input type="number" id="f-year-max" class="filter-input" placeholder="To" min="1990" max="2025"
+                  aria-label="Maximum year" />
               </div>
             </div>
           </aside>
