@@ -173,14 +173,14 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="c-name" class="form-label">
-                    <span data-i18n="contact.form_name">Your Name</span> <span aria-hidden="true">*</span>
+                    <span data-i18n="contact.form_name">Your Name</span> <span aria-hidden="true" class="form-required">*</span>
                   </label>
                   <input type="text" id="c-name" name="name" class="form-input" required autocomplete="name"
                     placeholder="John Smith" />
                 </div>
                 <div class="form-group">
                   <label for="c-email" class="form-label">
-                    <span data-i18n="contact.form_email">Email Address</span> <span aria-hidden="true">*</span>
+                    <span data-i18n="contact.form_email">Email Address</span> <span aria-hidden="true" class="form-required">*</span>
                   </label>
                   <input type="email" id="c-email" name="email" class="form-input" required autocomplete="email"
                     placeholder="you@example.com" />
@@ -195,7 +195,7 @@
                 </div>
                 <div class="form-group">
                   <label for="c-subject" class="form-label">
-                    <span data-i18n="contact.form_subject">Subject</span> <span aria-hidden="true">*</span>
+                    <span data-i18n="contact.form_subject">Subject</span> <span aria-hidden="true" class="form-required">*</span>
                   </label>
                   <select id="c-subject" name="subject" class="form-select form-input" required>
                     <option value="">— Select —</option>
@@ -209,7 +209,7 @@
 
               <div class="form-group">
                 <label for="c-message" class="form-label">
-                  <span data-i18n="contact.form_message">Message</span> <span aria-hidden="true">*</span>
+                  <span data-i18n="contact.form_message">Message</span> <span aria-hidden="true" class="form-required">*</span>
                 </label>
                 <textarea id="c-message" name="message" class="form-textarea" required rows="5"
                   placeholder="How can we help you?"></textarea>
