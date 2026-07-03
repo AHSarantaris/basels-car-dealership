@@ -341,14 +341,19 @@ h6 {
   line-height: 1.1;
 }
 
+
+
 .navbar__logo-name {
   /* font-size: var(--font-size-lg); */
   font-size: var(--font-size-2xl);
   /* font-weight: var(--font-weight-extrabold); */
-  font-weight: var(--font-weight-medium);
+  
+  /* font-weight: var(--font-weight-bold); */
+  /* font-weight: var(--font-weight-medium); */
   /* color: var(--color-white); */
   color: black;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 .navbar__logo-sub {
@@ -2236,30 +2241,6 @@ h6 {
   margin: var(--space-xl) 0;
 }
 
-/* ===== WHATSAPP FLOAT ===== */
-.whatsapp-float {
-  position: fixed;
-  bottom: var(--space-xl);
-  right: var(--space-xl);
-  z-index: 900;
-  width: 56px;
-  height: 56px;
-  background: #25D366;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
-  color: var(--color-white);
-  font-size: 1.6rem;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-  text-decoration: none;
-}
-
-.whatsapp-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
-}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1100px) {

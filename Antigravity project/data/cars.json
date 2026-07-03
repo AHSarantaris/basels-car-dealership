@@ -172,5 +172,26 @@
     "owners": 3,
     "serviceHistory": "Basic history",
     "warranty": "Not available"
+  },
+  {
+    "id": 7,
+    "slug": "bmw-118d-2016-7",
+    "featured": true,
+    "make": "BMW",
+    "model": "118d",
+    "year": 2016,
+    "price": 7000,
+    "mileage": 180000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "vehicleType": "Sedan",
+    "color": "Black",
+    "registrationDate": "2026-06-29",
+    "dateAdded": "2026-06-29",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["AC", "Bluetooth", "Electric Windows", "USB", "Central Locking"]
   }
 ]
