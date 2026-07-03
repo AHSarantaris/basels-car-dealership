@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "slug": "bmw-118d-2018-1",
     "featured": true,
     "make": "BMW",
     "model": "118d",
@@ -11,19 +12,25 @@
     "transmission": "Manual",
     "vehicleType": "Sedan",
     "color": "Black",
-    "description": "Well maintained vehicle with excellent value and service records.",
+    "registrationDate": "2018-03-15",
+    "description": {
+      "en": "Well maintained vehicle with excellent value and full service records. Perfect for daily commuting.",
+      "de": "Gepflegtes Fahrzeug mit ausgezeichnetem Wert und vollständiger Servicehistorie. Ideal für den täglichen Pendelweg.",
+      "ko": "관리 상태가 우수하고 완전한 서비스 기록이 있는 차량입니다. 일상 통근에 이상적입니다."
+    },
     "dateAdded": "2025-04-12",
     "images": [
       "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
     ],
-    "features": ["AC", "Airbags", "Parking Sensor", "Bluetooth"],
+    "features": ["AC", "Airbags", "Parking Sensor", "Bluetooth", "Electric Windows", "USB"],
     "owners": 2,
     "serviceHistory": "Full service history",
     "warranty": "Available on request"
   },
   {
     "id": 2,
+    "slug": "audi-a4-2016-2",
     "featured": true,
     "make": "Audi",
     "model": "A4",
@@ -34,19 +41,25 @@
     "transmission": "Automatic",
     "vehicleType": "Sedan",
     "color": "Silver",
-    "description": "Comfort-focused premium sedan with recent maintenance.",
+    "registrationDate": "2016-07-20",
+    "description": {
+      "en": "Comfort-focused premium sedan with recent maintenance. Equipped with navigation and leather interior.",
+      "de": "Komfortorientierte Premiumlimousine mit aktueller Wartung. Ausgestattet mit Navigation und Lederausstattung.",
+      "ko": "최근 정비를 완료한 프리미엄 세단으로 내비게이션과 가죽 시트가 장착되어 있습니다."
+    },
     "dateAdded": "2025-05-02",
     "images": [
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
     ],
-    "features": ["Navigation", "Leather Seats", "Parking Camera"],
+    "features": ["Navigation", "Leather Seats", "Parking Camera", "Seat Heating", "Xenon Lights", "Cruise Control"],
     "owners": 1,
     "serviceHistory": "Partial service history",
     "warranty": "6 months available"
   },
   {
     "id": 3,
+    "slug": "volkswagen-golf-2020-3",
     "featured": true,
     "make": "Volkswagen",
     "model": "Golf",
@@ -57,18 +70,25 @@
     "transmission": "Manual",
     "vehicleType": "Hatchback",
     "color": "Blue",
-    "description": "Efficient and modern hatchback in excellent condition.",
+    "registrationDate": "2020-01-10",
+    "description": {
+      "en": "Efficient and modern hatchback in excellent condition. Low mileage, one owner, full service history.",
+      "de": "Effizienter und moderner Kompaktwagen in ausgezeichnetem Zustand. Niedrige Laufleistung, ein Vorbesitzer, vollständige Servicehistorie.",
+      "ko": "우수한 상태의 효율적이고 현대적인 해치백. 낮은 주행거리, 1인 소유, 완전한 서비스 기록."
+    },
     "dateAdded": "2025-06-11",
     "images": [
-      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80"
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1471444928139-48c5bf5173f8?auto=format&fit=crop&w=900&q=80"
     ],
-    "features": ["AC", "Bluetooth", "Lane Assist"],
+    "features": ["AC", "Bluetooth", "Lane Assist", "Apple CarPlay", "Parking Sensor", "LED Lights"],
     "owners": 1,
     "serviceHistory": "Full service history",
     "warranty": "12 months available"
   },
   {
     "id": 4,
+    "slug": "mercedes-benz-c220-2017-4",
     "featured": false,
     "make": "Mercedes-Benz",
     "model": "C 220",
@@ -79,18 +99,25 @@
     "transmission": "Automatic",
     "vehicleType": "Sedan",
     "color": "White",
-    "description": "Elegant and comfortable executive sedan with premium trim.",
+    "registrationDate": "2017-05-03",
+    "description": {
+      "en": "Elegant and comfortable executive sedan with premium trim. Panoramic roof and adaptive cruise control.",
+      "de": "Elegante und komfortable Limousine mit Premiumausstattung. Panoramadach und adaptiver Tempomat.",
+      "ko": "파노라마 루프와 어댑티브 크루즈 컨트롤이 장착된 우아하고 편안한 임원용 세단."
+    },
     "dateAdded": "2025-02-18",
     "images": [
-      "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80"
+      "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=80"
     ],
-    "features": ["Panoramic Roof", "Leather Seats", "Adaptive Cruise"],
+    "features": ["Panoramic Roof", "Leather Seats", "Adaptive Cruise", "Parking Camera", "Burmester Sound", "Ambient Lighting"],
     "owners": 2,
     "serviceHistory": "Full service history",
     "warranty": "Available on request"
   },
   {
     "id": 5,
+    "slug": "toyota-corolla-2019-5",
     "featured": false,
     "make": "Toyota",
     "model": "Corolla",
@@ -101,18 +128,25 @@
     "transmission": "Automatic",
     "vehicleType": "Sedan",
     "color": "Grey",
-    "description": "Reliable hybrid with low running costs and strong fuel economy.",
+    "registrationDate": "2019-09-01",
+    "description": {
+      "en": "Reliable hybrid with low running costs and strong fuel economy. Ideal for eco-conscious drivers.",
+      "de": "Zuverlässiger Hybrid mit niedrigen Betriebskosten und starker Kraftstoffeffizienz. Ideal für umweltbewusste Fahrer.",
+      "ko": "낮은 유지비와 우수한 연비를 자랑하는 신뢰할 수 있는 하이브리드. 친환경 운전자에게 이상적입니다."
+    },
     "dateAdded": "2025-03-21",
     "images": [
-      "https://images.unsplash.com/photo-1549399534-b57c4f3c0c13?auto=format&fit=crop&w=900&q=80"
+      "https://images.unsplash.com/photo-1549399534-b57c4f3c0c13?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=80"
     ],
-    "features": ["Hybrid", "AC", "Parking Sensor"],
+    "features": ["Hybrid", "AC", "Parking Sensor", "Safety Sense", "Adaptive Cruise", "LED Headlights"],
     "owners": 1,
     "serviceHistory": "Full service history",
     "warranty": "12 months available"
   },
   {
     "id": 6,
+    "slug": "ford-focus-2015-6",
     "featured": false,
     "make": "Ford",
     "model": "Focus",
@@ -123,14 +157,41 @@
     "transmission": "Manual",
     "vehicleType": "Hatchback",
     "color": "Red",
-    "description": "Budget-friendly practical vehicle with strong everyday usability.",
+    "registrationDate": "2015-06-22",
+    "description": {
+      "en": "Budget-friendly practical vehicle with strong everyday usability. Reliable and economical.",
+      "de": "Preiswertes, praktisches Fahrzeug mit guter Alltagstauglichkeit. Zuverlässig und wirtschaftlich.",
+      "ko": "일상적인 활용도가 높고 경제적인 실용적 차량입니다."
+    },
     "dateAdded": "2024-11-14",
     "images": [
-      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80"
     ],
-    "features": ["AC", "Bluetooth", "Electric Windows"],
+    "features": ["AC", "Bluetooth", "Electric Windows", "USB", "Central Locking"],
     "owners": 3,
     "serviceHistory": "Basic history",
     "warranty": "Not available"
+  },
+  {
+    "id": 7,
+    "slug": "bmw-118d-2016-7",
+    "featured": true,
+    "make": "BMW",
+    "model": "118d",
+    "year": 2016,
+    "price": 7000,
+    "mileage": 180000,
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "vehicleType": "Sedan",
+    "color": "Black",
+    "registrationDate": "2026-06-29",
+    "dateAdded": "2026-06-29",
+    "images": [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80"
+    ],
+    "features": ["AC", "Bluetooth", "Electric Windows", "USB", "Central Locking"]
   }
 ]
