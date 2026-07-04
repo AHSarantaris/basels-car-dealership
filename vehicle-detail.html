@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta -->
+  <title>Vehicle Details — Daehan NRW Autos</title>
+  <meta name="description" content="View detailed information about this vehicle from Daehan NRW Autos." />
+  <link rel="canonical" href="https://dnrwautos.de/vehicle-detail.html" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usRGECH9efhppvxnqlanf3ZS2IQrv5VEEX8hdbiR+hJ6wyWvkNlltSomtHCjWw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1.2em' font-size='70'>DN</text></svg>" />
+
+  <style>
+    .vehicle-detail-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-3xl);
+    }
+
+    .vehicle-detail-main-image {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--color-border);
+    }
+
+    .vehicle-detail-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vehicle-detail-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .vehicle-detail-thumbnail {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: border-color var(--transition-base);
+    }
+
+    .vehicle-detail-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vehicle-detail-thumbnail.active {
+      border-color: var(--color-accent);
+    }
+
+    .vehicle-detail-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      margin-bottom: var(--space-3xl);
+    }
+
+    @media (max-width: 768px) {
+      .vehicle-detail-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vehicle-detail-info h1 {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--color-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .vehicle-detail-price {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-accent);
+      margin-bottom: var(--space-xl);
+    }
+
+    .vehicle-detail-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+      padding: var(--space-lg);
+      background: var(--color-off-white);
+      border-radius: var(--radius-lg);
+    }
+
+    @media (max-width: 768px) {
+      .vehicle-detail-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vehicle-detail-spec {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .vehicle-detail-spec-label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .vehicle-detail-spec-value {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-primary);
+    }
+
+    .vehicle-detail-features {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .vehicle-detail-features h3 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .vehicle-detail-features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .vehicle-detail-cta {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-top: var(--space-2xl);
+    }
+
+    @media (max-width: 768px) {
+      .vehicle-detail-cta {
+        flex-direction: column;
+      }
+
+      .vehicle-detail-cta .btn {
+        width: 100%;
+      }
+    }
+
+    .vehicle-detail-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 600px;
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+    }
+
+    .vehicle-detail-error {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 600px;
+      font-size: var(--font-size-lg);
+      color: var(--color-error);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Daehan NRW Autos — Home">
+        <div class="navbar__logo-icon" aria-hidden="true">DN</div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">Daehan NRW Autos</span>
+        </div>
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+        <a href="index.html" class="navbar__link" data-i18n="nav.home">Home</a>
+        <a href="inventory/index.html" class="navbar__link" data-i18n="nav.inventory">Inventory</a>
+        <a href="about.html" class="navbar__link" data-i18n="nav.about">About</a>
+        <a href="contact.html" class="navbar__link" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="navbar__right">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-switcher__btn" data-lang="de" aria-pressed="false">DE</button>
+          <button class="lang-switcher__btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+      </div>
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="navbar__mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="navbar__link" data-i18n="nav.home">Home</a>
+    <a href="inventory/index.html" class="navbar__link" data-i18n="nav.inventory">Inventory</a>
+    <a href="about.html" class="navbar__link" data-i18n="nav.about">About</a>
+    <a href="contact.html" class="navbar__link" data-i18n="nav.contact">Contact</a>
+    <div class="lang-switcher" style="margin-top:8px;">
+      <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="en">EN</button>
+      <button class="lang-switcher__btn" data-lang="de">DE</button>
+      <button class="lang-switcher__btn" data-lang="ko">KO</button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="container page-hero__content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+          <a href="inventory/index.html">Inventory</a>
+          <span aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+          <strong id="breadcrumb-vehicle">Vehicle</strong>
+        </nav>
+        <h1 class="page-hero__title" id="page-title">Vehicle Details</h1>
+      </div>
+    </div>
+
+    <!-- Vehicle Detail Content -->
+    <section class="section">
+      <div class="container">
+        <div id="vehicle-content" class="vehicle-detail-loading">
+          <p><i class="fas fa-spinner fa-spin"></i> Loading vehicle details...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <div class="footer__logo-icon" aria-hidden="true">DN</div>
+            <span class="footer__logo-name">Daehan NRW Autos</span>
+          </div>
+          <p class="footer__tagline" data-i18n="footer.tagline">Quality used cars, exported worldwide.</p>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title" data-i18n="footer.links_title">Quick Links</h4>
+          <ul class="footer__links">
+            <li><a href="index.html" class="footer__link" data-i18n="nav.home">Home</a></li>
+            <li><a href="inventory/index.html" class="footer__link" data-i18n="nav.inventory">Inventory</a></li>
+            <li><a href="about.html" class="footer__link" data-i18n="nav.about">About</a></li>
+            <li><a href="contact.html" class="footer__link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title" data-i18n="footer.contact_title">Contact</h4>
+          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+4917689146689" class="footer__link">+49 176 891 46689</a>
+          </div>
+          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+821030651986" class="footer__link">+82 10 3065 1986</a>
+          </div>
+          <div class="footer__contact-item"><i class="fas fa-envelope"></i> <a href="mailto:germany101werlte@gmail.com"
+              class="footer__link">germany101werlte@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright" data-i18n="footer.copyright">© 2025 DAEHAN NRW TRADING. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="seo.js"></script>
+  <script src="script.js"></script>
+  <script src="languages.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Get vehicle ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const vehicleId = parseInt(urlParams.get('id'), 10);
+
+        if (!vehicleId) {
+          throw new Error('No vehicle ID provided');
+        }
+
+        // Load vehicles data
+        const res = await fetch('data/cars.json');
+        const vehicles = await res.json();
+        const vehicle = vehicles.find(v => v.id === vehicleId);
+
+        if (!vehicle) {
+          throw new Error('Vehicle not found');
+        }
+
+        const lang = window.i18n ? window.i18n.getCurrentLang() : 'en';
+        const desc = (typeof vehicle.description === 'object') ? (vehicle.description[lang] || vehicle.description['en']) : vehicle.description;
+        const price = `€${Number(vehicle.price).toLocaleString('de-DE')}`;
+        const mileage = `${Number(vehicle.mileage).toLocaleString('de-DE')} km`;
+
+        // Update page title and breadcrumb
+        document.title = `${vehicle.year} ${vehicle.make} ${vehicle.model} — Daehan NRW Autos`;
+        document.getElementById('page-title').textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+        document.getElementById('breadcrumb-vehicle').textContent = `${vehicle.make} ${vehicle.model}`;
+
+        const images = vehicle.images && vehicle.images.length ? vehicle.images : [];
+
+        // Build gallery HTML
+        const mainImageHtml = images.length > 0
+          ? `<img src="${images[0]}" alt="${vehicle.make} ${vehicle.model}" />`
+          : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--color-border);"><i class="fas fa-car" style="font-size:3rem;color:var(--color-text-muted);"></i></div>';
+
+        const thumbnailsHtml = images.length > 1
+          ? `<div class="vehicle-detail-thumbnails">
+              ${images.map((src, i) => `
+                <div class="vehicle-detail-thumbnail${i === 0 ? ' active' : ''}" data-image-idx="${i}">
+                  <img src="${src}" alt="Image ${i + 1}" loading="lazy" />
+                </div>
+              `).join('')}
+            </div>`
+          : '';
+
+        // Build specs HTML
+        const specsHtml = `
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Year</span>
+            <span class="vehicle-detail-spec-value">${vehicle.year}</span>
+          </div>
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Mileage</span>
+            <span class="vehicle-detail-spec-value">${mileage}</span>
+          </div>
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Fuel</span>
+            <span class="vehicle-detail-spec-value">${vehicle.fuel}</span>
+          </div>
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Transmission</span>
+            <span class="vehicle-detail-spec-value">${vehicle.transmission}</span>
+          </div>
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Type</span>
+            <span class="vehicle-detail-spec-value">${vehicle.vehicleType || '—'}</span>
+          </div>
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Color</span>
+            <span class="vehicle-detail-spec-value">${vehicle.color || '—'}</span>
+          </div>
+          <div class="vehicle-detail-spec">
+            <span class="vehicle-detail-spec-label">Registration</span>
+            <span class="vehicle-detail-spec-value">${vehicle.registrationDate || '—'}</span>
+          </div>
+        `;
+
+        // Build features HTML
+        const featuresHtml = vehicle.features && vehicle.features.length
+          ? `<div class="vehicle-detail-features">
+              <h3>Features</h3>
+              <div class="vehicle-detail-features-list">
+                ${vehicle.features.map(f => `<span class="feature-tag"><i class="fas fa-check"></i> ${f}</span>`).join('')}
+              </div>
+            </div>`
+          : '';
+
+        // Build CTA HTML
+        const waMsg = encodeURIComponent(`Hi, I'm interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model} (€${vehicle.price}). Is it still available?`);
+        const waLink = `https://wa.me/4917689146689?text=${waMsg}`;
+
+        const ctaHtml = `
+          <a href="${waLink}" target="_blank" rel="noopener" class="btn btn--primary btn--lg" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+            <i class="fas fa-comments"></i> Chat on WhatsApp
+          </a>
+          <a href="mailto:germany101werlte@gmail.com?subject=${encodeURIComponent(`Inquiry: ${vehicle.year} ${vehicle.make} ${vehicle.model}`)}"
+             class="btn btn--outline btn--lg" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+            <i class="fas fa-envelope"></i> Email Us
+          </a>
+          <a href="inventory/index.html" class="btn btn--ghost btn--lg" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+            <i class="fas fa-arrow-left"></i> Back to Inventory
+          </a>
+        `;
+
+        // Render content
+        const contentHtml = `
+          <div class="vehicle-detail-gallery">
+            <div class="vehicle-detail-main-image">
+              ${mainImageHtml}
+            </div>
+            ${thumbnailsHtml}
+          </div>
+
+          <div class="vehicle-detail-container">
+            <div class="vehicle-detail-info">
+              <h1>${vehicle.year} ${vehicle.make} ${vehicle.model}</h1>
+              <div class="vehicle-detail-price">${price}</div>
+              ${desc ? `<p style="color:var(--color-text-secondary);font-size:var(--font-size-lg);margin-bottom:var(--space-xl);">${desc}</p>` : ''}
+              
+              <div class="vehicle-detail-specs">
+                ${specsHtml}
+              </div>
+
+              ${featuresHtml}
+
+              <div class="vehicle-detail-cta">
+                ${ctaHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('vehicle-content').innerHTML = contentHtml;
+
+        // Add thumbnail click handlers
+        document.querySelectorAll('.vehicle-detail-thumbnail').forEach(thumb => {
+          thumb.addEventListener('click', (e) => {
+            const idx = parseInt(thumb.getAttribute('data-image-idx'), 10);
+            const mainImg = document.querySelector('.vehicle-detail-main-image img');
+            if (mainImg && images[idx]) {
+              mainImg.src = images[idx];
+              document.querySelectorAll('.vehicle-detail-thumbnail').forEach(t => t.classList.remove('active'));
+              thumb.classList.add('active');
+            }
+          });
+        });
+
+      } catch (err) {
+        console.error('Error loading vehicle:', err);
+        document.getElementById('vehicle-content').innerHTML = `
+          <div class="vehicle-detail-error">
+            <div>
+              <i class="fas fa-exclamation-circle" style="font-size:2rem;margin-bottom:var(--space-md);"></i>
+              <p>${err.message || 'Failed to load vehicle details'}</p>
+              <a href="inventory/index.html" class="btn btn--primary" style="margin-top:var(--space-md);">Back to Inventory</a>
+            </div>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+
+</html>

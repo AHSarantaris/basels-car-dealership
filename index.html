@@ -269,14 +269,6 @@
     </div>
   </footer>
 
-
-  <!-- Vehicle detail modal (used on homepage too) -->
-  <div class="modal-overlay" id="vehicle-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal" id="vehicle-modal">
-      <!-- Populated by JS -->
-    </div>
-  </div>
-
   <!-- Scripts -->
   <script src="seo.js"></script>
   <script src="script.js"></script>
@@ -303,24 +295,26 @@
           const mileage = `${Number(v.mileage).toLocaleString('de-DE')} km`;
           const imgSrc = (v.images && v.images[0]) ? v.images[0] : '';
           return `
-            <article class="vehicle-card" data-vehicle-id="${v.id}">
-              <div class="vehicle-card__carousel" style="aspect-ratio:16/10;background:var(--color-border);overflow:hidden;position:relative;cursor:pointer;" data-open-modal="${v.id}">
-                ${imgSrc ? `<img src="${imgSrc}" alt="${v.make} ${v.model}" class="vehicle-card__img active" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />` : '<div class="vehicle-card__img-placeholder"><i class="fas fa-car"></i></div>'}
-                ${v.featured ? '<div class="vehicle-card__badge"><span class="badge badge--accent"><i class="fas fa-star"></i> Featured</span></div>' : ''}
-              </div>
-              <div class="vehicle-card__body" data-open-modal="${v.id}" style="cursor:pointer;">
-                <h3 class="vehicle-card__make-model">${v.year} ${v.make} ${v.model}</h3>
-                <div class="vehicle-card__meta">
-                  <span class="vehicle-card__meta-item"><i class="fas fa-road"></i> ${mileage}</span>
-                  <span class="vehicle-card__meta-item"><i class="fas fa-gas-pump"></i> ${v.fuel}</span>
-                  <span class="vehicle-card__meta-item"><i class="fas fa-gear"></i> ${v.transmission}</span>
+            <article class="vehicle-card">
+              <a href="vehicle-detail.html?id=${v.id}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%;">
+                <div class="vehicle-card__carousel" style="aspect-ratio:16/10;background:var(--color-border);overflow:hidden;position:relative;">
+                  ${imgSrc ? `<img src="${imgSrc}" alt="${v.make} ${v.model}" class="vehicle-card__img active" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />` : '<div class="vehicle-card__img-placeholder"><i class="fas fa-car"></i></div>'}
+                  ${v.featured ? '<div class="vehicle-card__badge"><span class="badge badge--accent"><i class="fas fa-star"></i> Featured</span></div>' : ''}
                 </div>
-                <div class="vehicle-card__price">${price}</div>
-                ${desc ? `<p class="vehicle-card__desc">${desc}</p>` : ''}
-              </div>
-              <div class="vehicle-card__footer">
-                <button class="btn btn--primary w-full" data-open-modal="${v.id}" style="display:block;text-align:center;width:100%;border:none;cursor:pointer;">View Details</button>
-              </div>
+                <div class="vehicle-card__body" style="flex:1;">
+                  <h3 class="vehicle-card__make-model">${v.year} ${v.make} ${v.model}</h3>
+                  <div class="vehicle-card__meta">
+                    <span class="vehicle-card__meta-item"><i class="fas fa-road"></i> ${mileage}</span>
+                    <span class="vehicle-card__meta-item"><i class="fas fa-gas-pump"></i> ${v.fuel}</span>
+                    <span class="vehicle-card__meta-item"><i class="fas fa-gear"></i> ${v.transmission}</span>
+                  </div>
+                  <div class="vehicle-card__price">${price}</div>
+                  ${desc ? `<p class="vehicle-card__desc">${desc}</p>` : ''}
+                </div>
+                <div class="vehicle-card__footer">
+                  <button class="btn btn--primary w-full" style="display:block;text-align:center;width:100%;border:none;cursor:pointer;">View Details</button>
+                </div>
+              </a>
             </article>`;
         }
 
@@ -333,7 +327,6 @@
           const featuredGrid = document.getElementById('featured-grid');
           if (featuredGrid && featured.length) {
             featuredGrid.innerHTML = featured.map(v => buildCard(v, lang)).join('');
-            attachModalListeners(featuredGrid);
           }
 
           // New arrivals (within 90 days)
@@ -345,148 +338,10 @@
           if (newGrid) {
             if (newVehicles.length) {
               newGrid.innerHTML = newVehicles.map(v => buildCard(v, lang)).join('');
-              attachModalListeners(newGrid);
             } else {
               newGrid.closest('section').style.display = 'none';
             }
           }
-        }
-
-        function attachModalListeners(container) {
-          container.querySelectorAll('[data-open-modal]').forEach(el => {
-            el.addEventListener('click', (e) => {
-              e.stopPropagation();
-              const id = parseInt(el.getAttribute('data-open-modal'), 10);
-              openVehicleModal(id);
-            });
-          });
-        }
-
-        function openVehicleModal(id) {
-          const vehicle = vehicles.find(v => v.id === id);
-          if (!vehicle) return;
-
-          const modal = document.getElementById('vehicle-modal');
-          const modalOverlay = document.getElementById('vehicle-modal-overlay');
-          if (!modal || !modalOverlay) return;
-
-          const lang = window.i18n ? window.i18n.getCurrentLang() : 'en';
-          const price = window.utils ? window.utils.formatPrice(vehicle.price) : `€${Number(vehicle.price).toLocaleString('de-DE')}`;
-          const mileage = window.utils ? window.utils.formatMileage(vehicle.mileage) : `${Number(vehicle.mileage).toLocaleString('de-DE')} km`;
-
-          const images = vehicle.images && vehicle.images.length ? vehicle.images : [];
-
-          // Gallery main
-          const mainImgs = images.map((src, i) => `
-            <img src="${src}" alt="${vehicle.make} ${vehicle.model} - View ${i + 1}" class="modal__gallery-img${i === 0 ? ' active' : ''}" />
-          `).join('');
-
-          // Thumbnails
-          const thumbs = images.length > 1 ? `
-            <div class="modal__gallery-thumbs">
-              ${images.map((src, i) => `<img src="${src}" alt="Thumbnail ${i + 1}" class="modal__thumb${i === 0 ? ' active' : ''}" data-thumb-idx="${i}" />`).join('')}
-            </div>
-          ` : '';
-
-          // Specs grid
-          const t = key => {
-            const keys = {
-              'year': 'Year',
-              'mileage': 'Mileage',
-              'fuel': 'Fuel',
-              'transmission': 'Transmission',
-              'type': 'Type',
-              'color': 'Color',
-              'registration': 'Registration Date',
-              'features': 'Features'
-            };
-            return keys[key] || key;
-          };
-          const specs = [
-            { label: t('year'), value: vehicle.year },
-            { label: t('mileage'), value: mileage },
-            { label: t('fuel'), value: vehicle.fuel },
-            { label: t('transmission'), value: vehicle.transmission },
-            { label: t('type'), value: vehicle.vehicleType || '—' },
-            { label: t('color'), value: vehicle.color || '—' },
-            { label: t('registration'), value: vehicle.registrationDate || '—' },
-          ];
-
-          const specsHtml = specs.map(s => `
-            <div class="modal__spec">
-              <span class="modal__spec-label">${s.label}</span>
-              <span class="modal__spec-value">${s.value}</span>
-            </div>
-          `).join('');
-
-          // Features
-          const featuresHtml = (vehicle.features || []).map(f =>
-            `<span class="feature-tag"><i class="fas fa-check"></i> ${f}</span>`
-          ).join('');
-
-          // WhatsApp link
-          const waMsg = encodeURIComponent(`Hi, I'm interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model} (€${vehicle.price}). Is it still available?`);
-          const waLink = `https://wa.me/4917689146689?text=${waMsg}`;
-
-          modal.innerHTML = `
-            <button class="modal__close" data-modal-close aria-label="Close">&times;</button>
-
-            <div class="modal__gallery">
-              ${mainImgs}
-              <button class="carousel-btn carousel-btn--prev" aria-label="Previous">&#8249;</button>
-              <button class="carousel-btn carousel-btn--next" aria-label="Next">&#8250;</button>
-            </div>
-            ${thumbs}
-
-            <div class="modal__body">
-              <div class="modal__header">
-                <h2 class="modal__title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h2>
-                <div class="modal__price">${price}</div>
-              </div>
-
-              <div class="modal__specs">${specsHtml}</div>
-
-              ${vehicle.features && vehicle.features.length ? `
-              <h3 class="modal__section-title">${t('features')}</h3>
-              <div class="modal__features">${featuresHtml}</div>
-              ` : ''}
-
-              <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;padding-top:var(--space-md);border-top:1px solid var(--color-border-light);">
-                <a href="${waLink}" target="_blank" rel="noopener" class="btn btn--primary" style="flex:1;min-width:200px;">
-                  <i class="fas fa-comments"></i> Chat on WhatsApp
-                </a>
-                <a href="mailto:germany101werlte@gmail.com?subject=${encodeURIComponent(`Inquiry: ${vehicle.year} ${vehicle.make} ${vehicle.model}`)}"
-                   class="btn btn--outline" style="flex:1;min-width:200px;">
-                  <i class="fas fa-envelope"></i> Email Us
-                </a>
-              </div>
-            </div>
-          `;
-
-          // Gallery navigation
-          const modalImgs = modal.querySelectorAll('.modal__gallery-img');
-          const modalThumbs = modal.querySelectorAll('.modal__thumb');
-          const prevBtn = modal.querySelector('.carousel-btn--prev');
-          const nextBtn = modal.querySelector('.carousel-btn--next');
-          let current = 0;
-
-          function showImg(idx) {
-            modalImgs.forEach((img, i) => img.classList.toggle('active', i === idx));
-            modalThumbs.forEach((th, i) => th.classList.toggle('active', i === idx));
-            current = idx;
-          }
-
-          if (prevBtn) prevBtn.addEventListener('click', () => showImg((current - 1 + modalImgs.length) % modalImgs.length));
-          if (nextBtn) nextBtn.addEventListener('click', () => showImg((current + 1) % modalImgs.length));
-          modalThumbs.forEach(th => th.addEventListener('click', () => showImg(parseInt(th.getAttribute('data-thumb-idx'), 10))));
-
-          // Re-init modal close
-          modal.querySelector('[data-modal-close]').addEventListener('click', () => {
-            if (window.utils) window.utils.closeModal(modalOverlay);
-          });
-
-          if (window.utils) window.utils.openModal(modalOverlay);
-          showImg(0);
         }
 
         renderSections();
