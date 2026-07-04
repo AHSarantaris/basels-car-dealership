@@ -30,6 +30,8 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="../styles.css" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1.2em' font-size='70'>DN</text></svg>" />
 </head>
@@ -87,7 +89,7 @@
       <div class="container page-hero__content">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Home</a>
-          <span aria-hidden="true">›</span>
+          <span aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
           <strong data-i18n="nav.inventory">Inventory</strong>
         </nav>
         <h1 class="page-hero__title" data-i18n="inventory.title">Vehicle Inventory</h1>
@@ -110,12 +112,12 @@
               <select id="sort-select" class="sort-select" aria-label="Sort vehicles">
                 <option value="date_desc" data-i18n="inventory.sort_date_desc">Date Added (Newest)</option>
                 <option value="date_asc" data-i18n="inventory.sort_date_asc">Date Added (Oldest)</option>
-                <option value="price_asc" data-i18n="inventory.sort_price_asc">Price (Low → High)</option>
-                <option value="price_desc" data-i18n="inventory.sort_price_desc">Price (High → Low)</option>
+                <option value="price_asc" data-i18n="inventory.sort_price_asc">Price (Low <i class="fas fa-arrow-right"></i> High)</option>
+                <option value="price_desc" data-i18n="inventory.sort_price_desc">Price (High <i class="fas fa-arrow-left"></i> Low)</option>
                 <option value="year_desc" data-i18n="inventory.sort_year_desc">Year (Newest First)</option>
                 <option value="year_asc" data-i18n="inventory.sort_year_asc">Year (Oldest First)</option>
-                <option value="mileage_asc" data-i18n="inventory.sort_mileage_asc">Mileage (Low → High)</option>
-                <option value="mileage_desc" data-i18n="inventory.sort_mileage_desc">Mileage (High → Low)</option>
+                <option value="mileage_asc" data-i18n="inventory.sort_mileage_asc">Mileage (Low <i class="fas fa-arrow-right"></i> High)</option>
+                <option value="mileage_desc" data-i18n="inventory.sort_mileage_desc">Mileage (High <i class="fas fa-arrow-left"></i> Low)</option>
               </select>
             </div>
           </div>
@@ -124,7 +126,7 @@
         <!-- Mobile filter toggle -->
         <div class="filter-toggle-bar" style="margin-bottom:var(--space-md);">
           <button class="btn btn--ghost" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
-            ⚡ <span data-i18n="inventory.filter_btn">Filters</span>
+            <i class="fas fa-filter"></i> <span data-i18n="inventory.filter_btn">Filters</span>
           </button>
         </div>
 
@@ -293,9 +295,9 @@
         </div>
         <div>
           <h4 class="footer__col-title" data-i18n="footer.contact_title">Contact</h4>
-          <div class="footer__contact-item">📞 <a href="tel:+4917689146689" class="footer__link">+49 176 891 46689</a>
+          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+4917689146689" class="footer__link">+49 176 891 46689</a>
           </div>
-          <div class="footer__contact-item">✉️ <a href="mailto:germany101werlte@gmail.com"
+          <div class="footer__contact-item"><i class="fas fa-envelope"></i> <a href="mailto:germany101werlte@gmail.com"
               class="footer__link">germany101werlte@gmail.com</a></div>
         </div>
         <div>

@@ -1128,7 +1128,9 @@ h6 {
 }
 
 .filter-select-wrapper::after {
-  content: '▾';
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
   position: absolute;
   right: 12px;
   top: 50%;
@@ -1479,8 +1481,7 @@ h6 {
   color: var(--color-primary);
 }
 
-.feature-tag::before {
-  content: '✓';
+.feature-tag i {
   font-size: 0.75rem;
   color: var(--color-success);
   font-weight: var(--font-weight-bold);
@@ -1519,6 +1520,7 @@ h6 {
   height: 64px;
   /* margin: auto var(--space-xl) auto 0; */
   background: var(--gradient-primary);
+  color: rgba(255, 255, 255, 0.75);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -1619,6 +1621,7 @@ h6 {
 } */
 
 .office-card__flag {
+  color: rgba(255, 255, 255, 0.72);
   font-size: 2.5rem;
   margin-bottom: var(--space-md);
 }
@@ -1660,6 +1663,7 @@ h6 {
   width: 48px;
   height: 48px;
   background: var(--gradient-primary);
+  color: rgba(255, 255, 255, 0.75);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;

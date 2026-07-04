@@ -40,13 +40,6 @@
     return `${make}-${model}-${vehicle.year}-${vehicle.id}`;
   }
 
-  // ── Get localized description ────────────────────────────────────────────────
-  function getDescription(vehicle, lang) {
-    if (!vehicle.description) return '';
-    if (typeof vehicle.description === 'string') return vehicle.description;
-    return vehicle.description[lang] || vehicle.description['en'] || '';
-  }
-
   // ── Simple image carousel ────────────────────────────────────────────────────
   function initCarousel(container) {
     const imgs = container.querySelectorAll('.vehicle-card__img');
@@ -287,7 +280,6 @@
     formatDate,
     isNewVehicle,
     buildSlug,
-    getDescription,
     initCarousel,
     lazyLoadImages,
     openModal,

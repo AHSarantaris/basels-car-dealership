@@ -43,7 +43,7 @@
       console.error('[inventory] Failed to load cars.json:', err);
       if (listEl) {
         listEl.innerHTML = `<div class="inventory-empty">
-          <div class="inventory-empty__icon">⚠️</div>
+          <div class="inventory-empty__icon"><i class="fas fa-circle-exclamation"></i></div>
           <p class="inventory-empty__text">Failed to load inventory. Please try again later.</p>
         </div>`;
       }
@@ -190,7 +190,6 @@
   // ── Build an inventory card HTML ──────────────────────────────────────────────
   function buildInventoryCard(v) {
     const lang = window.i18n ? window.i18n.getCurrentLang() : 'en';
-    const desc = window.utils ? window.utils.getDescription(v, lang) : (typeof v.description === 'string' ? v.description : '');
     const price = window.utils ? window.utils.formatPrice(v.price) : `€${v.price}`;
     const mileage = window.utils ? window.utils.formatMileage(v.mileage) : `${v.mileage} km`;
     const isNew = window.utils ? window.utils.isNewVehicle(v.dateAdded) : false;
@@ -215,7 +214,7 @@
     ` : '';
 
     const featuredBadge = v.featured
-      ? `<div class="vehicle-card__badge"><span class="badge badge--accent">★ Featured</span></div>`
+      ? `<div class="vehicle-card__badge"><span class="badge badge--accent"><i class="fas fa-star"></i> Featured</span></div>`
       : '';
 
     const newBadge = isNew
@@ -242,12 +241,11 @@
             <h2 class="vehicle-card__make-model">${v.make} ${v.model}</h2>
           </div>
           <div class="vehicle-card__meta">
-            <span class="vehicle-card__meta-item">📅 ${v.year}</span>
-            <span class="vehicle-card__meta-item">🛣️ ${mileage}</span>
+            <span class="vehicle-card__meta-item"><i class="fas fa-calendar"></i> ${v.year}</span>
+            <span class="vehicle-card__meta-item"><i class="fas fa-road"></i> ${mileage}</span>
           </div>
           <div class="vehicle-card__price">${price}</div>
           <div class="vehicle-card__chips">${chips}</div>
-          <p class="vehicle-card__desc">${desc}</p>
           <div style="margin-top:auto;padding-top:var(--space-md);">
             <button
               class="btn btn--primary w-full"
@@ -267,7 +265,6 @@
     if (!vehicle || !modal || !modalOverlay) return;
 
     const lang = window.i18n ? window.i18n.getCurrentLang() : 'en';
-    const desc = window.utils ? window.utils.getDescription(vehicle, lang) : '';
     const price = window.utils ? window.utils.formatPrice(vehicle.price) : `€${vehicle.price}`;
     const mileage = window.utils ? window.utils.formatMileage(vehicle.mileage) : `${vehicle.mileage} km`;
 
@@ -295,9 +292,6 @@
       { label: t('type'), value: vehicle.vehicleType || '—' },
       { label: t('color'), value: vehicle.color || '—' },
       { label: t('registration'), value: vehicle.registrationDate || '—' },
-      { label: t('owners'), value: vehicle.owners != null ? vehicle.owners : '—' },
-      { label: t('service_history'), value: vehicle.serviceHistory || '—' },
-      { label: t('warranty'), value: vehicle.warranty || '—' },
     ];
 
     const specsHtml = specs.map(s => `
@@ -309,7 +303,7 @@
 
     // Features
     const featuresHtml = (vehicle.features || []).map(f =>
-      `<span class="feature-tag">${f}</span>`
+      `<span class="feature-tag"><i class="fas fa-check"></i> ${f}</span>`
     ).join('');
 
     // WhatsApp link
@@ -334,10 +328,6 @@
 
         <div class="modal__specs">${specsHtml}</div>
 
-        ${desc ? `
-        <h3 class="modal__section-title">${t('description')}</h3>
-        <p style="color:var(--color-text-secondary);line-height:1.75;margin-bottom:var(--space-xl);">${desc}</p>
-        ` : ''}
 
         ${vehicle.features && vehicle.features.length ? `
         <h3 class="modal__section-title">${t('features')}</h3>
@@ -346,11 +336,11 @@
 
         <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;padding-top:var(--space-md);border-top:1px solid var(--color-border-light);">
           <a href="${waLink}" target="_blank" rel="noopener" class="btn btn--primary" style="flex:1;min-width:200px;">
-            💬 ${i18n_t('inventory.view_details')}
+            <i class="fas fa-comments"></i> ${i18n_t('inventory.view_details')}
           </a>
           <a href="mailto:germany101werlte@gmail.com?subject=${encodeURIComponent(`Inquiry: ${vehicle.year} ${vehicle.make} ${vehicle.model}`)}"
              class="btn btn--outline" style="flex:1;min-width:200px;">
-            ✉️ Email Us
+            <i class="fas fa-envelope"></i> Email Us
           </a>
         </div>
       </div>
@@ -387,7 +377,7 @@
     if (!filterToggle || !filterPanel) return;
     filterToggle.addEventListener('click', () => {
       const isOpen = filterPanel.classList.toggle('open');
-      filterToggle.textContent = isOpen ? '✕ Close Filters' : '⚡ Filters';
+      filterToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i> Close Filters' : '<i class="fas fa-filter"></i> Filters';
     });
   }
 
