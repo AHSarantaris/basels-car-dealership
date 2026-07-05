@@ -676,7 +676,7 @@ h6 {
 }
 
 .badge--accent {
-  background: rgba(240, 197, 65, 0.15);
+  background: rgba(240, 197, 65, 0.3);
   color: #8a6800;
   border: 1px solid rgba(240, 197, 65, 0.35);
 }
@@ -943,12 +943,12 @@ h6 {
 }
 
 /* Featured badge */
-.vehicle-card__badge {
+/* .vehicle-card__badge {
   position: absolute;
   top: var(--space-sm);
   left: var(--space-sm);
   z-index: 2;
-}
+} */
 
 /* Card body */
 .vehicle-card__body {

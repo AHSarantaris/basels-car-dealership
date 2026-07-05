@@ -206,9 +206,6 @@
       <button class="carousel-btn carousel-btn--next" aria-label="Next image">&#8250;</button>
     ` : '';
 
-    const featuredBadge = v.featured
-      ? `<div class="vehicle-card__badge"><span class="badge badge--accent"><i class="fas fa-star"></i> Featured</span></div>`
-      : '';
 
     const newBadge = isNew
       ? `<span class="badge badge--success">New</span>`
@@ -222,7 +219,6 @@
       <article class="inventory-card" data-vehicle-id="${v.id}">
         <div class="inventory-card__carousel vehicle-card__carousel">
           ${imgSlides}
-          ${featuredBadge}
           ${carouselBtns}
           ${dots}
         </div>
