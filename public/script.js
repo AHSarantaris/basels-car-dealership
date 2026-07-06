@@ -124,7 +124,7 @@
         const isOpen = mobileNav.classList.toggle('open');
         toggle.classList.toggle('navbar__toggle--open', isOpen);
         toggle.setAttribute('aria-expanded', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+        // document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
       // Close on outside click
