@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?version=0.1.2" />
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon"
@@ -137,7 +137,7 @@
             </div>
 
             <div class="contact-item">
-              <div class="contact-item__icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="contact-item__icon" aria-hidden="true"><i class="fas fa-comments"></i></div>
               <div>
                 <span class="contact-item__label">WhatsApp</span>
                 <a href="https://wa.me/4917689146689" target="_blank" rel="noopener" class="contact-item__value">+49 176
@@ -172,41 +172,37 @@
             <form class="form contact-form" id="contact-form" novalidate aria-label="Contact form">
               <h3 class="form__title" data-i18n="contact.form_title">Send a Message</h3>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="c-name" class="form-label">
-                    <span data-i18n="contact.form_name">Your Name</span> <span aria-hidden="true" class="form-required">*</span>
-                  </label>
-                  <input type="text" id="c-name" name="name" class="form-input" required autocomplete="name"
-                    placeholder="John Smith" />
-                </div>
-                <div class="form-group">
-                  <label for="c-email" class="form-label">
-                    <span data-i18n="contact.form_email">Email Address</span> <span aria-hidden="true" class="form-required">*</span>
-                  </label>
-                  <input type="email" id="c-email" name="email" class="form-input" required autocomplete="email"
-                    placeholder="you@example.com" />
-                </div>
+              <div class="form-group">
+                <label for="c-name" class="form-label">
+                  <span data-i18n="contact.form_name">Your Name</span> <span aria-hidden="true" class="form-required">*</span>
+                </label>
+                <input type="text" id="c-name" name="name" class="form-input" required autocomplete="name"
+                  placeholder="John Smith" />
+              </div>
+              <div class="form-group">
+                <label for="c-email" class="form-label">
+                  <span data-i18n="contact.form_email">Email Address</span> <span aria-hidden="true" class="form-required">*</span>
+                </label>
+                <input type="email" id="c-email" name="email" class="form-input" required autocomplete="email"
+                  placeholder="you@example.com" />
               </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="c-phone" class="form-label" data-i18n="contact.form_phone">Phone (optional)</label>
-                  <input type="tel" id="c-phone" name="phone" class="form-input" autocomplete="tel"
-                    placeholder="+49 ..." />
-                </div>
-                <div class="form-group">
-                  <label for="c-subject" class="form-label">
-                    <span data-i18n="contact.form_subject">Subject</span> <span aria-hidden="true" class="form-required">*</span>
-                  </label>
-                  <select id="c-subject" name="subject" class="form-select form-input" required>
-                    <option value="">— Select —</option>
-                    <option value="vehicle_inquiry">Vehicle Inquiry</option>
-                    <option value="export_inquiry">Export / Shipping</option>
-                    <option value="general">General Question</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
+              <div class="form-group">
+                <label for="c-phone" class="form-label" data-i18n="contact.form_phone">Phone (optional)</label>
+                <input type="tel" id="c-phone" name="phone" class="form-input" autocomplete="tel"
+                  placeholder="+49 ..." />
+              </div>
+              <div class="form-group">
+                <label for="c-subject" class="form-label">
+                  <span data-i18n="contact.form_subject">Subject</span> <span aria-hidden="true" class="form-required">*</span>
+                </label>
+                <select id="c-subject" name="subject" class="form-select form-input" required>
+                  <option value="">— Select —</option>
+                  <option value="vehicle_inquiry">Vehicle Inquiry</option>
+                  <option value="export_inquiry">Export / Shipping</option>
+                  <option value="general">General Question</option>
+                  <option value="other">Other</option>
+                </select>
               </div>
 
               <div class="form-group">

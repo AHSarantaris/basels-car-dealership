@@ -346,14 +346,9 @@ h6 {
 
 
 .navbar__logo-name {
-  /* font-size: var(--font-size-lg); */
   font-size: var(--font-size-lg);
-  /* font-weight: var(--font-weight-extrabold); */
-  
-  /* font-weight: var(--font-weight-bold); */
-  /* font-weight: var(--font-weight-medium); */
-  /* color: var(--color-white); */
-  color: black;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
@@ -1522,9 +1517,10 @@ h6 {
 .service-card__icon {
   min-width: 64px;
   height: 64px;
-  /* margin: auto var(--space-xl) auto 0; */
-  background: var(--gradient-primary);
-  color: rgba(255, 255, 255, 0.75);
+  /* background: var(--gradient-primary); */
+  
+  background: var(--gradient-accent);
+  color: var(--color-white);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -1737,16 +1733,13 @@ h6 {
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  column-gap: var(--space-xl);
 }
 
 .form-group {
   margin-bottom: var(--space-lg);
 }
 
-.form-group:last-child {
-  margin-bottom: 0;
-}
 
 .form-label {
   display: block;
@@ -1791,6 +1784,7 @@ h6 {
 .form-textarea {
   resize: vertical;
   min-height: 140px;
+  margin-bottom: var(--space-lg);
 }
 
 .form-select {
@@ -1867,22 +1861,19 @@ h6 {
   align-items: start;
 }
 
-.vehicle-request__info {
-  color: var(--color-white);
-}
-
 .vehicle-request__title {
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-extrabold);
-  color: var(--color-white);
+  /* color: var(--color-white); */
   margin-bottom: var(--space-md);
   line-height: var(--line-height-snug);
 }
 
 .vehicle-request__sub {
   font-size: var(--font-size-lg);
-  color: rgba(255, 255, 255, 0.72);
+  /* color: rgba(255, 255, 255, 0.72); */
   line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-xl);
 }
 
 /* ===== FOOTER ===== */
@@ -2399,6 +2390,10 @@ h6 {
   .footer__grid {
     grid-template-columns: 1fr;
     gap: var(--space-xl);
+  }
+
+  .form {
+    padding: var(--space-2xl) var(--space-xl);
   }
 
   .form-row {

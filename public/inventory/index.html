@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?version=0.1.2" />
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon"
@@ -203,69 +203,64 @@
         <!-- ── VEHICLE REQUEST SECTION ── -->
         <section class="section" id="vehicle-request" aria-labelledby="request-title"
           style="padding-top:var(--space-4xl);">
-          <div class="vehicle-request">
-            <div class="vehicle-request__inner">
-              <div class="vehicle-request__info">
-                <h2 class="vehicle-request__title" id="request-title" data-i18n="inventory.request_title">
-                  Can't find what you're looking for?
-                </h2>
-                <p class="vehicle-request__sub" data-i18n="inventory.request_subtitle">
-                  Submit a vehicle request and we'll source it for you.
-                </p>
-              </div>
-
-              <form class="form request-form" id="vehicle-request-form" novalidate aria-label="Vehicle request form">
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="req-name" class="form-label" data-i18n="inventory.request_name">Your Name <span
-                        aria-hidden="true">*</span></label>
-                    <input type="text" id="req-name" name="name" class="form-input" required autocomplete="name"
-                      data-i18n-placeholder="inventory.request_name" placeholder="Your Name" />
-                  </div>
-                  <div class="form-group">
-                    <label for="req-email" class="form-label" data-i18n="inventory.request_email">Email <span
-                        aria-hidden="true">*</span></label>
-                    <input type="email" id="req-email" name="email" class="form-input" required autocomplete="email"
-                      placeholder="you@example.com" />
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="req-phone" class="form-label" data-i18n="inventory.request_phone">Phone</label>
-                    <input type="tel" id="req-phone" name="phone" class="form-input" autocomplete="tel"
-                      placeholder="+49 ..." />
-                  </div>
-                  <div class="form-group">
-                    <label for="req-budget" class="form-label" data-i18n="inventory.request_budget">Budget (€)</label>
-                    <input type="number" id="req-budget" name="budget" class="form-input" placeholder="e.g. 15000" />
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="req-make" class="form-label" data-i18n="inventory.request_make">Desired Make <span
-                        aria-hidden="true">*</span></label>
-                    <input type="text" id="req-make" name="desired_make" class="form-input" required
-                      placeholder="e.g. BMW" />
-                  </div>
-                  <div class="form-group">
-                    <label for="req-model" class="form-label" data-i18n="inventory.request_model">Desired Model</label>
-                    <input type="text" id="req-model" name="desired_model" class="form-input"
-                      placeholder="e.g. 3 Series" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="req-notes" class="form-label" data-i18n="inventory.request_notes">Additional Notes</label>
-                  <textarea id="req-notes" name="notes" class="form-textarea" rows="3"
-                    placeholder="Any other requirements..."></textarea>
-                </div>
-                <div class="form-alert form-alert--success" role="alert" data-i18n="inventory.request_success">Thank
-                  you! We will be in touch shortly.</div>
-                <div class="form-alert form-alert--error" role="alert">Please fill in all required fields.</div>
-                <button type="submit" class="btn btn--primary w-full" data-i18n="inventory.request_submit">Submit
-                  Request</button>
-              </form>
+          <form class="form request-form" id="vehicle-request-form" novalidate aria-label="Vehicle request form">
+            <div class="vehicle-request__info">
+              <h3 class="vehicle-request__title" id="request-title" data-i18n="inventory.request_title">
+                Can't find what you're looking for?
+              </h3>
+              <p class="vehicle-request__sub" data-i18n="inventory.request_subtitle">
+                Submit a vehicle request and we'll do our best to find a vehicle for you.
+              </p>
             </div>
-          </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-name" class="form-label" data-i18n="inventory.request_name">Your Name <span
+                    aria-hidden="true">*</span></label>
+                <input type="text" id="req-name" name="name" class="form-input" required autocomplete="name"
+                  data-i18n-placeholder="inventory.request_name" placeholder="Your Name" />
+              </div>
+              <div class="form-group">
+                <label for="req-email" class="form-label" data-i18n="inventory.request_email">Email <span
+                    aria-hidden="true">*</span></label>
+                <input type="email" id="req-email" name="email" class="form-input" required autocomplete="email"
+                  placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-phone" class="form-label" data-i18n="inventory.request_phone">Phone</label>
+                <input type="tel" id="req-phone" name="phone" class="form-input" autocomplete="tel"
+                  placeholder="+49 ..." />
+              </div>
+              <div class="form-group">
+                <label for="req-budget" class="form-label" data-i18n="inventory.request_budget">Budget (€)</label>
+                <input type="number" id="req-budget" name="budget" class="form-input" placeholder="e.g. 15000" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-make" class="form-label" data-i18n="inventory.request_make">Desired Make <span
+                    aria-hidden="true">*</span></label>
+                <input type="text" id="req-make" name="desired_make" class="form-input" required
+                  placeholder="e.g. BMW" />
+              </div>
+              <div class="form-group">
+                <label for="req-model" class="form-label" data-i18n="inventory.request_model">Desired Model</label>
+                <input type="text" id="req-model" name="desired_model" class="form-input"
+                  placeholder="e.g. 3 Series" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="req-notes" class="form-label" data-i18n="inventory.request_notes">Additional Notes</label>
+              <textarea id="req-notes" name="notes" class="form-textarea" rows="3"
+                placeholder="Any other requirements..."></textarea>
+            </div>
+            <div class="form-alert form-alert--success" role="alert" data-i18n="inventory.request_success">Thank
+              you! We will be in touch shortly.</div>
+            <div class="form-alert form-alert--error" role="alert">Please fill in all required fields.</div>
+            <button type="submit" class="btn btn--primary w-full" data-i18n="inventory.request_submit">Submit
+              Request</button>
+          </form>
         </section>
 
       </div>
