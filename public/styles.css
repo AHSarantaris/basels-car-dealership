@@ -832,6 +832,60 @@ h6 {
   }
 }
 
+/* ===== LAYOUT 01 — COMPACT HERO ===== */
+.hero--compact {
+  height: auto;
+  min-height: unset;
+  padding-top: calc(var(--nav-height) + var(--space-2xl));
+  padding-bottom: var(--space-2xl);
+}
+
+.hero--compact .hero__content {
+  margin-top: 0;
+  align-items: flex-start;
+}
+
+.hero--compact .hero__tagline {
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+}
+
+.hero--compact .hero__headline {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  margin-bottom: 0;
+}
+
+/* CTAs relocated below featured grid in layout01 */
+.layout01-ctas {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-2xl);
+}
+
+/* Tighten top spacing of featured section when directly after compact hero */
+.section--first {
+  padding-top: var(--space-2xl);
+}
+
+@media (max-width: 768px) {
+  .hero--compact {
+    padding-top: calc(var(--nav-height) + var(--space-lg));
+    padding-bottom: var(--space-xl);
+  }
+
+  .layout01-ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .layout01-ctas .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
 
 /* ===== VEHICLE CARD (Inventory + Homepage) ===== */
 .vehicle-card {
