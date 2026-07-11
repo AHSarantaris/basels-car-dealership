@@ -833,6 +833,105 @@ h6 {
 }
 
 
+/* ===== LAYOUT 02 — INVENTORY FIRST (no hero) ===== */
+.inventory-intro {
+  background: var(--gradient-hero);
+  padding-top: calc(var(--nav-height) + var(--space-3xl));
+  padding-bottom: var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.inventory-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 120% at 50% 100%, rgba(36, 61, 116, 0.6) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 20%, rgba(240, 197, 65, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.inventory-intro__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.inventory-intro__label {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+
+.inventory-intro__label::before,
+.inventory-intro__label::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  vertical-align: middle;
+  margin: 0 var(--space-sm);
+}
+
+.inventory-intro__title {
+  font-size: clamp(2rem, 5vw, var(--font-size-5xl));
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-lg);
+}
+
+.inventory-intro__title span {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.inventory-intro__sub {
+  font-size: var(--font-size-md);
+  color: rgba(255, 255, 255, 0.65);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-xl);
+}
+
+.inventory-intro__ctas {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .inventory-intro {
+    padding-top: calc(var(--nav-height) + var(--space-xl));
+    padding-bottom: var(--space-xl);
+  }
+
+  .inventory-intro__ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .inventory-intro__ctas .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+
+
+
 /* ===== VEHICLE CARD (Inventory + Homepage) ===== */
 .vehicle-card {
   background: var(--color-white);
