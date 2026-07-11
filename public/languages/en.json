@@ -26,7 +26,7 @@
     "subtitle": "We make buying your next car simple, wherever you are",
     "pickup": {
       "title": "Dealership Pickup",
-      "desc": "Collect your vehicle directly from our dealership in Düren, Germany."
+      "desc": "Collect your car directly from our dealership in Düren, Germany."
     },
     "delivery": {
       "title": "Vehicle Delivery",
@@ -67,10 +67,10 @@
     "filter_all": "All",
     "filter_apply": "Apply Filters",
     "filter_reset": "Reset",
-    "no_results": "No vehicles match your filters.",
+    "no_results": "No cars match your filters.",
     "view_details": "View Details",
     "request_title": "Can't find what you're looking for?",
-    "request_subtitle": "Submit a vehicle request and we'll do our best to find a vehicle for you.",
+    "request_subtitle": "Submit a vehicle request and we'll do our best to find a car for you.",
     "request_name": "Your Name",
     "request_email": "Email Address",
     "request_phone": "Phone Number",
@@ -107,9 +107,9 @@
     "story_text": "DAEHAN NRW Group is a Korean international business group specializing in automotive import/export, international trade, logistics, and language services. \nThe Group connects markets across Asia, Europe, and the Middle East through integrated commercial and supply chain solutions. \nWith a growing global network, DAEHAN NRW Group serves as a trusted partner for businesses, investors, and entrepreneurs seeking international expansion.",
     "values_title": "Our Values",
     "value_1_title": "Transparency",
-    "value_1_desc": "Every vehicle is sold with full disclosure of history, condition, and pricing.",
+    "value_1_desc": "Every car is sold with full disclosure of history, condition, and pricing.",
     "value_2_title": "Quality",
-    "value_2_desc": "We carefully inspect every vehicle before listing it in our inventory.",
+    "value_2_desc": "We carefully inspect every car before listing it in our inventory.",
     "value_3_title": "Trust",
     "value_3_desc": "Long-term relationships with our customers are at the heart of everything we do.",
     "offices_title": "Our Offices",
