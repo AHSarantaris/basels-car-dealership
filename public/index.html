@@ -97,25 +97,34 @@
 
   <main id="main-content">
 
-    <!-- ── HERO ── -->
-    <section class="hero hero--compact" aria-labelledby="hero-headline">
+    <!-- ── HERO (layout01 — slim diagonal band) ── -->
+    <section class="hero hero--compact hero--diagonal" aria-labelledby="hero-headline">
       <div class="container hero__content">
-        <p class="hero__tagline" data-i18n="hero.tagline">Premium Used Cars from Germany</p>
+        <div class="hero--compact__top-row">
+          <p class="hero__tagline" data-i18n="hero.tagline">Premium Used Cars from Germany</p>
+          <!-- Live inventory count badge (populated by JS) -->
+          <span class="hero__stock-badge" id="hero-stock-badge" aria-live="polite">
+            <i class="fas fa-car" aria-hidden="true"></i>
+            <span id="hero-stock-count">—</span> cars available
+          </span>
+        </div>
         <h1 class="hero__headline" id="hero-headline">
           <span data-i18n="hero.headline">Your Trusted Partner for Quality Cars</span>
         </h1>
+        <div class="hero--compact__actions">
+          <a href="inventory/index.html" class="btn btn--primary" id="hero-cta-inventory"
+            data-i18n="hero.cta_inventory">Browse Inventory</a>
+          <a href="contact.html" class="btn btn--ghost" id="hero-cta-contact"
+            data-i18n="hero.cta_contact">Contact Us</a>
+        </div>
       </div>
     </section>
 
-    <!-- ── FEATURED VEHICLES ── -->
-    <section class="section section--first" id="featured" aria-labelledby="featured-title">
+    <!-- ── FEATURED VEHICLES (no header — cars start immediately) ── -->
+    <section class="section section--flush" id="featured" aria-labelledby="featured-title">
       <div class="container">
-        <div class="section__header">
-          <span class="section__label">Hand-Picked</span>
-          <h2 class="section__title" id="featured-title" data-i18n="featured.title">Featured Cars</h2>
-          <p class="section__subtitle" data-i18n="featured.subtitle">Hand-picked selections from our current inventory
-          </p>
-        </div>
+        <!-- sr-only title for accessibility -->
+        <h2 class="sr-only" id="featured-title" data-i18n="featured.title">Featured Cars</h2>
         <div class="grid-3" id="featured-grid" aria-live="polite" aria-label="Featured vehicles">
           <!-- Populated by homepage.js -->
           <div class="skeleton" style="height:400px;border-radius:var(--radius-xl);"></div>
@@ -124,13 +133,6 @@
         </div>
         <div class="text-center mt-3xl">
           <a href="inventory/index.html" class="btn btn--outline btn--lg" data-i18n="featured.view_all">View All Cars</a>
-        </div>
-        <!-- CTAs moved here so they appear after the customer sees the cars -->
-        <div class="layout01-ctas">
-          <a href="inventory/index.html" class="btn btn--primary btn--lg" id="hero-cta-inventory"
-            data-i18n="hero.cta_inventory">Browse Inventory</a>
-          <a href="contact.html" class="btn btn--secondary btn--lg" id="hero-cta-contact"
-            data-i18n="hero.cta_contact">Contact Us</a>
         </div>
       </div>
     </section>
@@ -275,6 +277,8 @@
         // Update stat
         const statEl = document.getElementById('stat-vehicles');
         if (statEl) statEl.textContent = vehicles.length + '+';
+        const heroStockEl = document.getElementById('hero-stock-count');
+        if (heroStockEl) heroStockEl.textContent = vehicles.length;
 
         function getLang() {
           return (window.i18n && window.i18n.getCurrentLang) ? window.i18n.getCurrentLang() : 'en';
