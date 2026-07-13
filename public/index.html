@@ -9,8 +9,7 @@
   <title>Daehan NRW Deutsch — Premium Used Cars from Germany | Export Worldwide</title>
   <meta name="description"
     content="Buy quality used cars from Daehan NRW Deutsch in Düren, Germany. Browse our inventory today." />
-  <meta name="keywords"
-    content="used cars Germany, Gebrauchtwagen Düren, 중고차 독일, BMW, Audi, Mercedes, Volkswagen" />
+  <meta name="keywords" content="used cars Germany, Gebrauchtwagen Düren, 중고차 독일, BMW, Audi, Mercedes, Volkswagen" />
   <link rel="canonical" href="https://dnrwautos.de/" />
 
   <!-- hreflang -->
@@ -41,7 +40,9 @@
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css?version=0.1.4" />
   <!-- Font Awesome Icons -->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Favicon placeholder -->
   <link rel="icon"
@@ -102,18 +103,18 @@
       <div class="container hero__content">
         <p class="hero__tagline" data-i18n="hero.tagline">Premium Used Cars from Germany</p>
         <h1 class="hero__headline" id="hero-headline">
-          <span data-i18n="hero.headline">Your Trusted Partner for Quality Cars</span>
+          <span data-i18n="hero.headline">Your Trusted Partner for Quality Vehicles</span>
         </h1>
         <p class="hero__sub" data-i18n="hero.subheadline">
           Serving customers across Germany, Asia, and the Middle East with transparent, professional automotive exports.
         </p>
         <div class="hero__cta-container">
           <div class="hero__ctas">
-            <a href="inventory/index.html" class="btn btn--primary btn--lg" id="hero-cta-inventory"
+            <a href="inventory/index.html" class="btn btn--primary btn--md" id="hero-cta-inventory"
               data-i18n="hero.cta_inventory">
               Browse Inventory
             </a>
-            <a href="contact.html" class="btn btn--secondary btn--lg" id="hero-cta-contact"
+            <a href="contact.html" class="btn btn--secondary btn--md" id="hero-cta-contact"
               data-i18n="hero.cta_contact">
               Contact Us
             </a>
@@ -123,14 +124,17 @@
     </section>
 
     <!-- ── FEATURED VEHICLES ── -->
-    <section class="section" id="featured" aria-labelledby="featured-title">
+    <!-- <section class="section" id="featured" aria-labelledby="featured-title"> -->
       <div class="container">
-        <div class="section__header">
-          <span class="section__label">Hand-Picked</span>
-          <h2 class="section__title" id="featured-title" data-i18n="featured.title">Featured Cars</h2>
-          <p class="section__subtitle" data-i18n="featured.subtitle">Hand-picked selections from our current inventory
-          </p>
+        <div class="newest__header">
+          <h4 id="featured-title" data-i18n="newest.title">Our Newest Offers</h4>
         </div>
+        <!-- <div class="section__header"> -->
+          <!-- <span class="section__label">Our Newest Offers</span> -->
+          <!-- <h4 id="featured-title" data-i18n="newest.title">Our Newest Offers</h4> -->
+          <!-- <p class="section__subtitle" data-i18n="newest.subtitle">Our Newest Offers
+          </p> -->
+        <!-- </div> -->
         <div class="grid-3" id="featured-grid" aria-live="polite" aria-label="Featured vehicles">
           <!-- Populated by homepage.js -->
           <div class="skeleton" style="height:400px;border-radius:var(--radius-xl);"></div>
@@ -139,28 +143,10 @@
         </div>
         <div class="text-center mt-3xl">
           <a href="inventory/index.html" class="btn btn--outline btn--lg" data-i18n="featured.view_all">View All
-            Cars</a>
+            Cars<i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-    </section>
-
-    <!-- ── NEW ARRIVALS ── -->
-    <section class="section section--alt" id="new-arrivals" aria-labelledby="new-title">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__label">Recently Added</span>
-          <h2 class="section__title" id="new-title" data-i18n="new_arrivals.title">New Arrivals</h2>
-          <p class="section__subtitle" data-i18n="new_arrivals.subtitle">Recently added to our inventory</p>
-        </div>
-        <div class="grid-3" id="new-grid" aria-live="polite" aria-label="New arrivals">
-          <!-- Populated dynamically -->
-        </div>
-        <div class="text-center mt-3xl">
-          <a href="inventory/index.html" class="btn btn--outline btn--lg" data-i18n="featured.view_all">View All
-            Cars</a>
-        </div>
-      </div>
-    </section>
+    <!-- </section> -->
 
     <!-- ── SERVICES ── -->
     <section class="section" id="services" aria-labelledby="services-title">
@@ -192,7 +178,8 @@
             <div class="service-card__icon" aria-hidden="true"><i class="fas fa-road"></i></div>
             <div class="service-card__content">
               <h3 class="service-card__title" data-i18n="services.shipping.title">Nationwide Shipping</h3>
-              <p class="service-card__desc" data-i18n="services.shipping.desc">Fast and reliable transport to any location
+              <p class="service-card__desc" data-i18n="services.shipping.desc">Fast and reliable transport to any
+                location
                 across Germany.</p>
             </div>
           </article>
@@ -239,9 +226,11 @@
 
         <div>
           <h4 class="footer__col-title" data-i18n="footer.contact_title">Contact</h4>
-          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+4917689146689" class="footer__link">+49 176 891 46689</a>
+          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+4917689146689"
+              class="footer__link">+49 176 891 46689</a>
           </div>
-          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+821030651986" class="footer__link">+82 10 3065 1986</a>
+          <div class="footer__contact-item"><i class="fas fa-phone"></i> <a href="tel:+821030651986"
+              class="footer__link">+82 10 3065 1986</a>
           </div>
           <div class="footer__contact-item"><i class="fas fa-envelope"></i> <a href="mailto:germany101werlte@gmail.com"
               class="footer__link">germany101werlte@gmail.com</a></div>
