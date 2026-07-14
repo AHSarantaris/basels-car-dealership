@@ -845,6 +845,57 @@ h6 {
   margin: var(--space-2xl) 0 var(--space-xl);
 }
 
+/* ===== NEW ARRIVALS CAROUSEL ===== */
+.carousel-container {
+  overflow-x: auto;
+  /* overflow-y: hidden; */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding-bottom: var(--space-sm);
+  /* Hide scrollbar on Firefox */
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar on WebKit */
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track {
+  display: flex;
+  gap: var(--space-xl);
+  scroll-snap-type: x mandatory;
+  margin-left: var(--space-xl);
+  padding-bottom: var(--space-3xl);
+}
+
+.carousel-track > .vehicle-card {
+  flex: 0 0 calc((90% - 2 * var(--space-xl)) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Show 3 cards on large screens (≥ 1100px) — default from flex basis above */
+/* Show 2 cards on tablet (768px – 1099px) */
+@media (max-width: 1099px) {
+  .carousel-track > .vehicle-card {
+    flex: 0 0 calc((90% - var(--space-xl)) / 2);
+  }
+}
+
+/* Show 1 card on mobile (≤ 767px) */
+@media (max-width: 767px) {
+  .carousel-track > .vehicle-card {
+    flex: 0 0 90%;
+  }
+
+  .carousel-track {
+    gap: var(--space-md);
+  }
+}
+
 /* ===== VEHICLE CARD (Inventory + Homepage) ===== */
 .vehicle-card {
   background: var(--color-white);
