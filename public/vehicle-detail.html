@@ -309,7 +309,7 @@
       try {
         // Get vehicle ID from URL parameter
         const urlParams = new URLSearchParams(window.location.search);
-        const vehicleId = parseInt(urlParams.get('id'), 10);
+        const vehicleId = urlParams.get('id');
 
         if (!vehicleId) {
           throw new Error('No vehicle ID provided');
@@ -328,13 +328,14 @@
         const desc = (typeof vehicle.description === 'object') ? (vehicle.description[lang] || vehicle.description['en']) : vehicle.description;
         const price = `€${Number(vehicle.price).toLocaleString('de-DE')}`;
         const mileage = `${Number(vehicle.mileage).toLocaleString('de-DE')} km`;
+        const name = vehicle.name ? vehicle.name : `${vehicle.make} ${vehicle.model}`;
 
         // Update page title and breadcrumb
-        document.title = `${vehicle.year} ${vehicle.make} ${vehicle.model} — Daehan NRW Deutsch`;
-        document.getElementById('page-title').textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
-        document.getElementById('breadcrumb-vehicle').textContent = `${vehicle.make} ${vehicle.model}`;
+        document.title = `${vehicle.year} ${name} — Daehan NRW Deutsch`;
+        document.getElementById('page-title').textContent = `${vehicle.year} ${name}`;
+        document.getElementById('breadcrumb-vehicle').textContent = name;
 
-        const images = vehicle.images && vehicle.images.length ? vehicle.images : [];
+        const images = (window.utils && window.utils.vehicleImages) ? window.utils.vehicleImages(vehicle) : [];
 
         // Build gallery HTML
         const mainImageHtml = images.length > 0
@@ -377,31 +378,20 @@
             <span class="vehicle-detail-spec-label">Color</span>
             <span class="vehicle-detail-spec-value">${vehicle.color || '—'}</span>
           </div>
-          <div class="vehicle-detail-spec">
-            <span class="vehicle-detail-spec-label">Registration</span>
-            <span class="vehicle-detail-spec-value">${vehicle.registrationDate || '—'}</span>
-          </div>
         `;
 
-        // Build features HTML
-        const featuresHtml = vehicle.features && vehicle.features.length
-          ? `<div class="vehicle-detail-features">
-              <h3>Features</h3>
-              <div class="vehicle-detail-features-list">
-                ${vehicle.features.map(f => `<span class="feature-tag"><i class="fas fa-check"></i> ${f}</span>`).join('')}
-              </div>
-            </div>`
-          : '';
+        // Features removed from the data model — no longer rendered
+        const featuresHtml = '';
 
         // Build CTA HTML
-        const waMsg = encodeURIComponent(`Hi, I'm interested in the ${vehicle.year} ${vehicle.make} ${vehicle.model} (€${vehicle.price}). Is it still available?`);
+        const waMsg = encodeURIComponent(`Hi, I'm interested in the ${vehicle.year} ${name} (€${vehicle.price}). Is it still available?`);
         const waLink = `https://wa.me/4917689146689?text=${waMsg}`;
 
         const ctaHtml = `
           <a href="${waLink}" target="_blank" rel="noopener" class="btn btn--primary btn--lg" style="display:flex;align-items:center;justify-content:center;gap:8px;">
             <i class="fas fa-comments"></i> Chat on WhatsApp
           </a>
-          <a href="mailto:germany101werlte@gmail.com?subject=${encodeURIComponent(`Inquiry: ${vehicle.year} ${vehicle.make} ${vehicle.model}`)}"
+          <a href="mailto:germany101werlte@gmail.com?subject=${encodeURIComponent(`Inquiry: ${vehicle.year} ${name}`)}"
              class="btn btn--outline btn--lg" style="display:flex;align-items:center;justify-content:center;gap:8px;">
             <i class="fas fa-envelope"></i> Email Us
           </a>
@@ -420,7 +410,7 @@
           </div>
 
         <div class="vehicle-detail-info">
-            <h1>${vehicle.year} ${vehicle.make} ${vehicle.model}</h1>
+            <h1>${vehicle.year} ${name}</h1>
             <div class="vehicle-detail-price">${price}</div>
             ${desc ? `<p style="color:var(--color-text-secondary);font-size:var(--font-size-lg);margin-bottom:var(--space-xl);">${desc}</p>` : ''}
             

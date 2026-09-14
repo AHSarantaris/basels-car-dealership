@@ -293,7 +293,8 @@
           const desc = (typeof v.description === 'object') ? (v.description[lang] || v.description['en']) : v.description;
           const price = `€${Number(v.price).toLocaleString('de-DE')}`;
           const mileage = `${Number(v.mileage).toLocaleString('de-DE')} km`;
-          const imgSrc = (v.images && v.images[0]) ? v.images[0] : '';
+          const title = (window.utils && window.utils.vehicleName) ? window.utils.vehicleName(v) : `${v.make} ${v.model}`;
+          const imgSrc = (window.utils && window.utils.vehiclePrimaryImage) ? window.utils.vehiclePrimaryImage(v) : '';
           return `
             <article class="vehicle-card">
               <a href="vehicle-detail.html?id=${v.id}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%;">
@@ -302,7 +303,7 @@
                   ${v.featured ? '<div class="vehicle-card__badge"><span class="badge badge--accent"><i class="fas fa-star"></i> Featured</span></div>' : ''}
                 </div>
                 <div class="vehicle-card__body" style="flex:1;">
-                  <h3 class="vehicle-card__make-model">${v.year} ${v.make} ${v.model}</h3>
+                  <h3 class="vehicle-card__make-model">${v.year} ${title}</h3>
                   <div class="vehicle-card__meta">
                     <span class="vehicle-card__meta-item"><i class="fas fa-road"></i> ${mileage}</span>
                     <span class="vehicle-card__meta-item"><i class="fas fa-gas-pump"></i> ${v.fuel}</span>

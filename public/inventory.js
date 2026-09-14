@@ -173,7 +173,7 @@
       el.addEventListener('click', () => {
         const card = el.closest('[data-vehicle-id]');
         if (card) {
-          const id = parseInt(card.getAttribute('data-vehicle-id'), 10);
+          const id = card.getAttribute('data-vehicle-id');
           window.location.href = `../vehicle-detail.html?id=${id}`;
         }
       });
@@ -186,13 +186,15 @@
     const price = window.utils ? window.utils.formatPrice(v.price) : `€${v.price}`;
     const mileage = window.utils ? window.utils.formatMileage(v.mileage) : `${v.mileage} km`;
     const isNew = window.utils ? window.utils.isNewVehicle(v.dateAdded) : false;
+    const name = window.utils ? window.utils.vehicleName(v) : (v.name || `${v.make} ${v.model}`);
 
-    const images = v.images && v.images.length ? v.images : [''];
+    const imgs = window.utils ? window.utils.vehicleImages(v) : [];
+    const images = imgs.length ? imgs : [''];
     const imgSlides = images.map((src, i) => `
       <img
         data-src="${src}"
         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3C/svg%3E"
-        alt="${v.make} ${v.model} - Image ${i + 1}"
+        alt="${name} - Image ${i + 1}"
         class="vehicle-card__img${i === 0 ? ' active' : ''}"
         loading="lazy"
       >`).join('');
@@ -227,7 +229,7 @@
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
               ${newBadge}
             </div>
-            <h2 class="vehicle-card__make-model">${v.make} ${v.model}</h2>
+            <h2 class="vehicle-card__make-model">${name}</h2>
           </div>
           <div class="vehicle-card__meta">
             <span class="vehicle-card__meta-item"><i class="fas fa-calendar"></i> ${v.year}</span>

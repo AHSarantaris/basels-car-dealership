@@ -106,6 +106,34 @@
     }
   }
 
+// ── Vehicle helpers (name + images from id folder) ─────────────────────────
+  function getSiteBasePath() {
+    if (window.i18n && window.i18n.getBasePath) return window.i18n.getBasePath();
+    const path = window.location.pathname;
+    return path.includes('/inventory/') ? '../' : '';
+  }
+
+  // Display name shown first on the website
+  function vehicleName(v) {
+    return v.name ? v.name : `${v.make} ${v.model}`;
+  }
+
+  // All image URLs for a vehicle: {basePath}data/images/{id}/01.png ... NN.png
+  function vehicleImages(v) {
+    const base = getSiteBasePath();
+    const count = Number(v.imageCount) || 0;
+    const imgs = [];
+    for (let i = 1; i <= count; i++) {
+      imgs.push(`${base}data/images/${v.id}/${String(i).padStart(2, '0')}.png`);
+    }
+    return imgs;
+  }
+
+  // Primary (first) image for listing cards
+  function vehiclePrimaryImage(v) {
+    const imgs = vehicleImages(v);
+    return imgs.length ? imgs[0] : '';
+  }
   // ── Sticky navbar ────────────────────────────────────────────────────────────
   function initNavbar() {
     const navbar = document.querySelector('.navbar');
@@ -282,6 +310,9 @@
     buildSlug,
     initCarousel,
     lazyLoadImages,
+    vehicleName,
+    vehicleImages,
+    vehiclePrimaryImage,
     openModal,
     closeModal,
   };
