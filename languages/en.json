@@ -9,7 +9,7 @@
     "tagline": "Premium Used Cars from Germany",
     "headline": "Your Trusted Partner for Quality Vehicles",
     "subheadline": "Serving customers across Germany, Asia, and the Middle East with transparent, professional automotive exports.",
-    "cta_inventory": "Browse Inventory",
+    "cta_inventory": "Explore Inventory",
     "cta_contact": "Contact Us"
   },
   "featured": {
@@ -44,7 +44,7 @@
   },
   "inventory": {
     "title": "Vehicle Inventory",
-    "subtitle": "Browse our current selection of quality used cars",
+    "subtitle": "Explore our current selection of quality used cars",
     "count_singular": "vehicle found",
     "count_plural": "vehicles found",
     "filter_btn": "Filters",
