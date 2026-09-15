@@ -845,9 +845,12 @@ h6 {
   margin: var(--space-2xl) 0 var(--space-xl);
 }
 
+
+
 .newest__header {
-  text-align: center;
-  margin: var(--space-2xl) 0 var(--space-xl);
+  /* text-align: center; */
+  padding-left: var(--space-2xl);
+  margin: var(--space-2xl) 0 var(--space-2xl);
 }
 
 /* ===== NEW ARRIVALS CAROUSEL ===== */
