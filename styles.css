@@ -840,6 +840,11 @@ h6 {
   }
 }
 
+/* Featured carousel */
+#featured-container {
+  margin: var(--space-2xl) 0 var(--space-xl);
+}
+
 .newest__header {
   text-align: center;
   margin: var(--space-2xl) 0 var(--space-xl);

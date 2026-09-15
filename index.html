@@ -108,7 +108,7 @@
         <p class="hero__sub" data-i18n="hero.subheadline">
           Serving customers across Germany, Asia, and the Middle East with transparent, professional automotive exports.
         </p>
-        <div class="hero__cta-container">
+        <!-- <div class="hero__cta-container">
           <div class="hero__ctas">
             <a href="inventory/index.html" class="btn btn--primary btn--md" id="hero-cta-inventory"
               data-i18n="hero.cta_inventory">
@@ -119,9 +119,21 @@
               Contact Us
             </a>
           </div>
-        </div>
+        </div> -->
       </div>
     </section>
+
+    
+
+    <!-- ── FEATURED CARS CAROUSEL ── -->
+      <div class="carousel-container" id="featured-container" aria-live="polite" aria-label="Featured vehicles">
+        <div class="carousel-track" id="featured-track">
+          <!-- Populated by homepage script -->
+          <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+          <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+          <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+        </div>
+      </div>
 
     <!-- ── NEW ARRIVALS CAROUSEL ── -->
       <!-- <div class="container"> -->
@@ -302,23 +314,27 @@
             </article>`;
         }
 
+        function populateTrack(trackId, list, lang, emptyMsg) {
+          const el = document.getElementById(trackId);
+          if (!el) return;
+          el.innerHTML = list.length
+            ? list.map(v => buildCard(v, lang)).join('')
+            : `<p style="text-align:center;padding:2rem;color:var(--color-text-muted);width:100%;">${emptyMsg}</p>`;
+        }
+
         function renderSections() {
           const lang = getLang();
           const now = new Date();
+
+          // Featured vehicles — populate carousel (no header)
+          populateTrack('featured-track', vehicles.filter(v => v.featured), lang, 'No featured vehicles.');
 
           // New arrivals (within 90 days) — populate carousel
           const newVehicles = vehicles.filter(v => {
             const d = new Date(v.dateAdded);
             return (now - d) / (1000 * 60 * 60 * 24) <= 90;
           });
-          const track = document.getElementById('carousel-track');
-          if (track) {
-            if (newVehicles.length) {
-              track.innerHTML = newVehicles.map(v => buildCard(v, lang)).join('');
-            } else {
-              track.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--color-text-muted);width:100%;">No new vehicles added recently.</p>';
-            }
-          }
+          populateTrack('carousel-track', newVehicles, lang, 'No new vehicles added recently.');
         }
 
         renderSections();
