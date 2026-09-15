@@ -138,7 +138,7 @@
     <!-- ── NEW ARRIVALS CAROUSEL ── -->
       <!-- <div class="container"> -->
         <div class="newest__header">
-          <h4 id="featured-title" data-i18n="newest.title">Our Newest Offers</h4>
+          <h3 id="featured-title" data-i18n="newest.title">Our Newest Offers</h3>
         </div>
         <div class="carousel-container" id="new-arrivals-container" aria-live="polite" aria-label="Newly added vehicles">
           <div class="carousel-track" id="carousel-track">
@@ -329,11 +329,13 @@
           // Featured vehicles — populate carousel (no header)
           populateTrack('featured-track', vehicles.filter(v => v.featured), lang, 'No featured vehicles.');
 
-          // New arrivals (within 90 days) — populate carousel
-          const newVehicles = vehicles.filter(v => {
-            const d = new Date(v.dateAdded);
-            return (now - d) / (1000 * 60 * 60 * 24) <= 90;
-          });
+          // New arrivals (within 90 days) — newest first — populate carousel
+          const newVehicles = vehicles
+            .filter(v => {
+              const d = new Date(v.dateAdded);
+              return (now - d) / (1000 * 60 * 60 * 24) <= 90;
+            })
+            .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
           populateTrack('carousel-track', newVehicles, lang, 'No new vehicles added recently.');
         }
 
