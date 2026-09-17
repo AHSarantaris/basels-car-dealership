@@ -210,22 +210,36 @@
     });
   }
 
+  // ── Map a URL path to a page section ───────────────────────────────────────
+  // '/', '/index.html'                              -> 'home'
+  // '/about/', '/about/index.html'                  -> 'about'
+  // '/contact/', '/contact/index.html'              -> 'contact'
+  // '/vehicles/', '/inventory/', '/vehicle-detail.html' -> 'vehicles'
+  // anything else                                   -> '' (no nav highlight)
+  function pageSectionOf(path) {
+    const norm = String(path).replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+    if (norm === '' || norm === '/') return 'home';
+    if (/(^|\/)vehicles?\b|\/inventory\b/i.test(norm)) return 'vehicles';
+    if (/(^|\/)about\b/i.test(norm)) return 'about';
+    if (/(^|\/)contact\b/i.test(norm)) return 'contact';
+    return '';
+  }
+
   // ── Active nav link ──────────────────────────────────────────────────────────
   function markActiveNav() {
-    const path = window.location.pathname;
+    const current = pageSectionOf(window.location.pathname);
     document.querySelectorAll('.navbar__link').forEach(link => {
       const href = link.getAttribute('href');
       if (!href) return;
-      let isActive = false;
-      if (path === '/' || path.endsWith('index.html')) {
-        isActive = href === 'index.html' || href === './' || href === '/';
-      } else if (path.includes('inventory')) {
-        isActive = href.includes('inventory');
-      } else if (path.includes('about')) {
-        isActive = href.includes('about');
-      } else if (path.includes('contact')) {
-        isActive = href.includes('contact');
+      let targetPath = href;
+      try {
+        // Resolve the relative href against the current page, so e.g. the
+        // "index.html" self-link inside /about/ correctly resolves to /about/.
+        targetPath = new URL(href, window.location.href).pathname;
+      } catch (e) {
+        // Keep the raw href if URL parsing fails.
       }
+      const isActive = current !== '' && pageSectionOf(targetPath) === current;
       link.classList.toggle('navbar__link--active', isActive);
     });
   }
