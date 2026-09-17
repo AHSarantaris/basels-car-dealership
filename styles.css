@@ -2277,6 +2277,16 @@ h6 {
   text-align: center;
 }
 
+.flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-md);
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .mt-sm {
   margin-top: var(--space-sm);
 }
