@@ -5,6 +5,11 @@
 (function () {
   'use strict';
 
+  const scriptUrl = document.currentScript && document.currentScript.src;
+  const siteRootPath = scriptUrl
+    ? new URL('./', scriptUrl).pathname.replace(/\/+$/, '')
+    : '';
+
   // ── Format price as currency ─────────────────────────────────────────────────
   function formatPrice(amount, currency = '€') {
     return `${currency}${Number(amount).toLocaleString('de-DE')}`;
@@ -217,7 +222,10 @@
   // '/vehicles/', '/inventory/', '/vehicle-detail.html' -> 'vehicles'
   // anything else                                   -> '' (no nav highlight)
   function pageSectionOf(path) {
-    const norm = String(path).replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+    let norm = String(path).replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+    if (siteRootPath && (norm === siteRootPath || norm.startsWith(`${siteRootPath}/`))) {
+      norm = norm.slice(siteRootPath.length);
+    }
     if (norm === '' || norm === '/') return 'home';
     if (/(^|\/)vehicles?\b|\/inventory\b/i.test(norm)) return 'vehicles';
     if (/(^|\/)about\b/i.test(norm)) return 'about';
