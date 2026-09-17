@@ -299,13 +299,16 @@
                   ${v.featured ? '<div class="vehicle-card__badge"><span class="badge badge--accent"><i class="fas fa-star"></i> Featured</span></div>' : ''}
                 </div>
                 <div class="vehicle-card__body" style="flex:1;">
-                  <h3 class="vehicle-card__make-model">${v.year} ${title}</h3>
+                  <h3 class="vehicle-card__make-model">${title}</h3>
                   <div class="vehicle-card__meta">
                     <span class="vehicle-card__meta-item"><i class="fas fa-road"></i> ${mileage}</span>
                     <span class="vehicle-card__meta-item"><i class="fas fa-gas-pump"></i> ${v.fuel}</span>
                     <span class="vehicle-card__meta-item"><i class="fas fa-gear"></i> ${v.transmission}</span>
                   </div>
-                  <div class="vehicle-card__price">${price}</div>
+                  <div style="display: flex; justify-content: space-between">
+                    <div class="vehicle-card__price">${v.year}</div>
+                    <div class="vehicle-card__price">${price}</div>
+                  </div>
                   ${desc ? `<p class="vehicle-card__desc">${desc}</p>` : ''}
                 </div>
                 <div class="vehicle-card__footer">
