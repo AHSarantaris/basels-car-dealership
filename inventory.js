@@ -256,7 +256,7 @@
     if (!filterToggle || !filterPanel) return;
     filterToggle.addEventListener('click', () => {
       const isOpen = filterPanel.classList.toggle('open');
-      filterToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i> Close Filters' : '<i class="fas fa-filter"></i> Filters';
+      filterToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i> Close Filters' : '<i class="fas fa-sliders"></i> Filters';
     });
   }
 

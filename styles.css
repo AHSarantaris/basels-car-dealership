@@ -351,9 +351,13 @@ h6 {
 
 .navbar__logo-name {
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
+  /* font-weight: var(--font-weight-medium); */
   color: var(--color-primary);
-  letter-spacing: -0.02em;
+  /* letter-spacing: -0.02em; */
+  /* font-stretch: 50%; */
+  /* transform: scaleX(0.85);
+  transform: scaleY(1.2); */
+  letter-spacing: -0.05em;
   text-transform: uppercase;
 }
 
@@ -899,7 +903,7 @@ h6 {
 /* Show 1 card on mobile (≤ 767px) */
 @media (max-width: 767px) {
   .carousel-track > .vehicle-card {
-    flex: 0 0 90%;
+    flex: 0 0 85%;
   }
 
   .carousel-track {
@@ -971,6 +975,7 @@ h6 {
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
+  /* border-radius: 20%; */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -978,7 +983,7 @@ h6 {
   font-size: 0.85rem;
   cursor: pointer;
   transition: background var(--transition-fast), opacity var(--transition-fast);
-  opacity: 0;
+  opacity: 0.5;
 }
 
 .vehicle-card:hover .carousel-btn {
@@ -1008,8 +1013,8 @@ h6 {
 }
 
 .carousel-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.5);
   cursor: pointer;
@@ -1114,7 +1119,7 @@ h6 {
   overflow: hidden;
   transition: transform var(--transition-base), box-shadow var(--transition-base);
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 480px 1fr;
 }
 
 .inventory-card:hover {
@@ -2104,8 +2109,15 @@ h6 {
   font-size: var(--font-size-xl);
 }
 
+.inventory-buttons {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+}
+
 .toolbar-right {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: var(--space-md);
 }
@@ -2489,6 +2501,10 @@ h6 {
   .inventory-toolbar {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .inventory-buttons {
+    width: 100%;
   }
 
   .toolbar-right {
