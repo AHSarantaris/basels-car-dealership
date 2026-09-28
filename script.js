@@ -319,7 +319,7 @@
     initModals();
     initContactForm();
     markActiveNav();
-    initReveal();
+    // initReveal();
     lazyLoadImages();
   });
 
