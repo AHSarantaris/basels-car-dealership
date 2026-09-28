@@ -106,29 +106,37 @@
           <p class="inventory-count" id="inventory-count" aria-live="polite" aria-atomic="true">
             <span>—</span> cars
           </p>
-          <div class="toolbar-right">
-            <div class="sort-wrapper">
-              <label for="sort-select" class="sort-label" data-i18n="inventory.sort_label">Sort by</label>
-              <select id="sort-select" class="sort-select" aria-label="Sort vehicles">
-                <option value="date_desc" data-i18n="inventory.sort_date_desc">Date Added (Newest)</option>
-                <option value="date_asc" data-i18n="inventory.sort_date_asc">Date Added (Oldest)</option>
-                <option value="price_asc" data-i18n="inventory.sort_price_asc">Price (Low <i class="fas fa-arrow-right"></i> High)</option>
-                <option value="price_desc" data-i18n="inventory.sort_price_desc">Price (High <i class="fas fa-arrow-left"></i> Low)</option>
-                <option value="year_desc" data-i18n="inventory.sort_year_desc">Year (Newest First)</option>
-                <option value="year_asc" data-i18n="inventory.sort_year_asc">Year (Oldest First)</option>
-                <option value="mileage_asc" data-i18n="inventory.sort_mileage_asc">Mileage (Low <i class="fas fa-arrow-right"></i> High)</option>
-                <option value="mileage_desc" data-i18n="inventory.sort_mileage_desc">Mileage (High <i class="fas fa-arrow-left"></i> Low)</option>
-              </select>
+          <div style="display: flex; justify-content: space-between; width:100%; align-items: center;">
+            <!-- Mobile filter toggle -->
+            <div class="filter-toggle-bar">
+              <button class="btn btn--ghost" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+                <i class="fa-solid fa-sliders"></i> <span data-i18n="inventory.filter_btn">Filters</span>
+              </button>
+            </div>
+            <div class="toolbar-right">
+              <div class="sort-wrapper">
+                <label for="sort-select" class="sort-label" data-i18n="inventory.sort_label">Sort by</label>
+                <select id="sort-select" class="sort-select" aria-label="Sort vehicles">
+                  <option value="date_desc" data-i18n="inventory.sort_date_desc">Date Added (Newest)</option>
+                  <option value="date_asc" data-i18n="inventory.sort_date_asc">Date Added (Oldest)</option>
+                  <option value="price_asc" data-i18n="inventory.sort_price_asc">Price (Low <i class="fas fa-arrow-right"></i> High)</option>
+                  <option value="price_desc" data-i18n="inventory.sort_price_desc">Price (High <i class="fas fa-arrow-left"></i> Low)</option>
+                  <option value="year_desc" data-i18n="inventory.sort_year_desc">Year (Newest First)</option>
+                  <option value="year_asc" data-i18n="inventory.sort_year_asc">Year (Oldest First)</option>
+                  <option value="mileage_asc" data-i18n="inventory.sort_mileage_asc">Mileage (Low <i class="fas fa-arrow-right"></i> High)</option>
+                  <option value="mileage_desc" data-i18n="inventory.sort_mileage_desc">Mileage (High <i class="fas fa-arrow-left"></i> Low)</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Mobile filter toggle -->
-        <div class="filter-toggle-bar" style="margin-bottom:var(--space-md);">
+        <!-- <div class="filter-toggle-bar" style="margin-bottom:var(--space-md);">
           <button class="btn btn--ghost" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
             <i class="fas fa-filter"></i> <span data-i18n="inventory.filter_btn">Filters</span>
           </button>
-        </div>
+        </div> -->
 
         <!-- Main layout: filters + list -->
         <div class="inventory-layout">
