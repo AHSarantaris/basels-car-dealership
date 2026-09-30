@@ -45,7 +45,7 @@
   },
   "inventory": {
     "title": "Vehicle Inventory",
-    "subtitle": "Explore our current selection of quality used cars",
+    "subtitle": "Explore our current selection of quality cars",
     "count_singular": "vehicle found",
     "count_plural": "vehicles found",
     "filter_btn": "Filters",

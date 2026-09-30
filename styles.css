@@ -710,7 +710,7 @@ h6 {
   align-items: stretch;
   background: var(--gradient-metallic);
   overflow: hidden;
-  padding-bottom: var(--space-xl);
+  padding-bottom: var(--space-sm);
 }
 
 .hero::before {
@@ -1056,7 +1056,7 @@ h6 {
 
 /* Card body */
 .vehicle-card__body {
-  padding: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg) var(--space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -1064,11 +1064,23 @@ h6 {
 }
 
 .vehicle-card__make-model {
+  line-height: calc(2*var(--line-height-snug)*var(--font-size-lg));
+  min-height: calc(2*var(--line-height-snug)*var(--font-size-lg));
+}
+.vehicle-card__make-model > :is(h3,h2) {
+  display: inline-block !important;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   color: var(--color-primary);
   line-height: var(--line-height-snug);
+  vertical-align: middle;
 }
+
+.vehicle-card__make-model > h2 {
+  font-size: var(--font-size-xl);
+}
+
+
 
 .vehicle-card__meta {
   display: flex;
@@ -1131,15 +1143,14 @@ h6 {
 /* ===== INVENTORY LAYOUT (list view) ===== */
 .inventory-card {
   background: var(--color-white);
-  /* border-radius: var(--radius-xl); */
-
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border-light);
   box-shadow: var(--shadow-md);
   overflow: hidden;
   transition: transform var(--transition-base), box-shadow var(--transition-base);
   display: grid;
-  grid-template-columns: 480px 1fr;
+  grid-template-columns: 440px 1fr;
+  
+  grid-template-columns: minmax(440px,1fr) 1fr;
 }
 
 .inventory-card:hover {
@@ -1159,7 +1170,7 @@ h6 {
 }
 
 .inventory-card__body {
-  padding: var(--space-xl);
+  padding: var(--space-md) var(--space-xl) var(--space-xl);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1172,7 +1183,7 @@ h6 {
   border: 1px solid var(--color-border);
   /* border-radius: var(--radius-xl); */
   border-radius: var(--radius-sm);
-  padding: var(--space-xl);
+  padding: var(--space-lg);
   box-shadow: var(--shadow-sm);
 }
 
@@ -2096,7 +2107,7 @@ h6 {
 
 /* ===== INVENTORY PAGE LAYOUT ===== */
 .inventory-page {
-  padding: var(--space-2xl) 0;
+  padding: var(--space-xl) 0;
 }
 
 .inventory-header {
@@ -2155,8 +2166,8 @@ h6 {
   white-space: nowrap;
 }
 
-.sort-select {
-  padding: 8px 36px 8px 14px;
+.sort-select, #filter-toggle {
+  padding: 12px 18px;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
@@ -2165,11 +2176,15 @@ h6 {
   background: var(--color-off-white);
   appearance: none;
   -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.sort-select {
+  padding-right: 24px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a8099' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  cursor: pointer;
-  transition: border-color var(--transition-fast);
 }
 
 .sort-select:focus {
@@ -2218,7 +2233,7 @@ h6 {
 .page-hero {
   background: var(--gradient-primary);
   padding-top: var(--nav-height);
-  padding-bottom: var(--space-3xl);
+  padding-bottom: var(--space-2xl);
   position: relative;
   overflow: hidden;
 }
@@ -2256,7 +2271,7 @@ h6 {
   align-items: center;
   gap: var(--space-sm);
   margin-top: var(--space-md);
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
   font-size: var(--font-size-sm);
 }
 
@@ -2381,8 +2396,16 @@ h6 {
     grid-template-columns: 240px 1fr;
   }
 
-  .inventory-card {
+  /* .inventory-card {
     grid-template-columns: 300px 1fr;
+  } */
+
+  .inventory-card {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-card__carousel {
+    aspect-ratio: 16/10;
   }
 
   .vehicle-request__inner {
@@ -2417,14 +2440,7 @@ h6 {
     font-size: clamp(1.8rem, 6vw, 2.5rem);
   }
 
-  .inventory-card {
-    grid-template-columns: 1fr;
-  }
-
-  .inventory-card__carousel {
-    aspect-ratio: 16/10;
-    /* height: 260px; */
-  }
+  
 
   .contact-grid {
     grid-template-columns: 1fr;
@@ -2461,6 +2477,7 @@ h6 {
 
   .filter-panel {
     display: none;
+    padding: var(--space-lg);
   }
 
   .filter-panel.open {
@@ -2521,6 +2538,7 @@ h6 {
   .inventory-toolbar {
     flex-direction: column;
     align-items: flex-start;
+    padding: var(--space-md);
   }
 
   .inventory-buttons {
@@ -2593,9 +2611,6 @@ h6 {
   }
 
 
-  .inventory-card__carousel {
-    height: 220px;
-  }
 
   .navbar__logo-sub {
     display: none;

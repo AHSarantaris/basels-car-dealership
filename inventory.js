@@ -226,10 +226,7 @@
         </div>
         <div class="inventory-card__body">
           <div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-              ${newBadge}
-            </div>
-            <h2 class="vehicle-card__make-model">${name}</h2>
+            <div class="vehicle-card__make-model"><h2>${name}</h2></div>
           </div>
           <div class="vehicle-card__meta">
             <span class="vehicle-card__meta-item"><i class="fas fa-calendar"></i> ${v.year}</span>
