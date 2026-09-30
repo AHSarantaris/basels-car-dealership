@@ -102,23 +102,43 @@
       };
 
       const scroll = dir => {
-        const track = container.querySelector('.carousel-track');
-        const card = track && track.querySelector('.vehicle-card');
-        if (!card) return;
-        // One card width + one inter-card gap (responsive: reads live layout).
-        const gap = track ? (parseFloat(getComputedStyle(track).columnGap) || 0) : 0;
-        const step = card.offsetWidth + gap;
-        if (step <= 0) return;
-
-        // Snap to the next/previous card boundary relative to the current scroll
-        // position, so even a half-way scroll lands cleanly on the next card.
+        const cards = [...container.querySelectorAll('.carousel-track > .vehicle-card')];
+        if (!cards.length) return;
+        const rectC = container.getBoundingClientRect();
+        // True alignment boundaries (includes the track's left margin automatically).
+        const targets = cards
+          .map(c => c.getBoundingClientRect().left - rectC.left + container.scrollLeft)
+          .sort((a, b) => a - b);
         const current = container.scrollLeft;
+        const step = targets.length > 1 ? targets[1] - targets[0] : cards[0].offsetWidth;
         const maxScroll = container.scrollWidth - container.clientWidth;
         const clamp = v => Math.max(0, Math.min(v, maxScroll));
-        const boundary = dir > 0
-          ? Math.floor(current / step) + 1   // next boundary strictly ahead
-          : Math.ceil(current / step) - 1;   // previous boundary strictly behind
-        container.scrollTo({ left: clamp(boundary * step), behavior: 'smooth' });
+
+        // Left inset so a snapped card isn't flush against the edge: matches the
+        // track's 90%-width flex layout (5% gutter per side + inter-card gap).
+        const track = container.querySelector('.carousel-track');
+        const gap = track ? (parseFloat(getComputedStyle(track).columnGap) || 0) : 0;
+        const inset = gap + container.clientWidth * 0.05;
+
+        // k = index of the last boundary at or before the current scroll position.
+        let k = -1;
+        for (let i = 0; i < targets.length; i++) {
+          if (targets[i] <= current + 1) k = i;
+        }
+        if (k < 0) k = 0;
+        const progress = step > 0 ? (current - targets[k]) / step : 0;
+
+        let boundary;
+        if (dir > 0) {
+          boundary = progress > 0.5
+            ? (targets[k + 2] ?? targets[targets.length - 1])   // skip the half-visible card
+            : (targets[k + 1] ?? targets[targets.length - 1]);  // next card
+        } else {
+          boundary = progress > 0.5
+            ? targets[k]                                         // back to the leaving card
+            : (targets[k - 1] ?? targets[0]);                    // previous card
+        }
+        container.scrollTo({ left: clamp(boundary - inset), behavior: 'smooth' });
       };
 
       if (prevBtn) prevBtn.addEventListener('click', () => scroll(-1));
