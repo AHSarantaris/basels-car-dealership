@@ -105,10 +105,20 @@
         const track = container.querySelector('.carousel-track');
         const card = track && track.querySelector('.vehicle-card');
         if (!card) return;
-        // Scroll exactly one card width + one inter-card gap (responsive: reads live layout).
+        // One card width + one inter-card gap (responsive: reads live layout).
         const gap = track ? (parseFloat(getComputedStyle(track).columnGap) || 0) : 0;
         const step = card.offsetWidth + gap;
-        container.scrollBy({ left: dir * step, behavior: 'smooth' });
+        if (step <= 0) return;
+
+        // Snap to the next/previous card boundary relative to the current scroll
+        // position, so even a half-way scroll lands cleanly on the next card.
+        const current = container.scrollLeft;
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        const clamp = v => Math.max(0, Math.min(v, maxScroll));
+        const boundary = dir > 0
+          ? Math.floor(current / step) + 1   // next boundary strictly ahead
+          : Math.ceil(current / step) - 1;   // previous boundary strictly behind
+        container.scrollTo({ left: clamp(boundary * step), behavior: 'smooth' });
       };
 
       if (prevBtn) prevBtn.addEventListener('click', () => scroll(-1));
@@ -336,10 +346,15 @@
     `;
     document.head.appendChild(style);
 
-    document.querySelectorAll('.section__header, .vehicle-card, .inventory-card, .service-card, .value-card').forEach((el, i) => {
+    document.querySelectorAll('.section').forEach((el, i) => {
       el.classList.add('reveal');
       el.style.transitionDelay = `${(i % 4) * 0.08}s`;
     });
+
+    // document.querySelectorAll('.section__header, .vehicle-card, .inventory-card, .service-card, .value-card').forEach((el, i) => {
+    //   el.classList.add('reveal');
+    //   el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    // });
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -359,7 +374,7 @@
     initModals();
     initContactForm();
     markActiveNav();
-    // initReveal();
+    initReveal();
     lazyLoadImages();
     initCarouselArrows();
   });

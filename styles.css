@@ -849,7 +849,7 @@ h6 {
 
 /* Featured carousel */
 #featured-container {
-  margin: var(--space-2xl) 0 var(--space-xl);
+  /* margin-top: var(--space-xl); */
 }
 
 
@@ -857,7 +857,7 @@ h6 {
 .newest__header {
   /* text-align: center; */
   padding-left: var(--space-2xl);
-  margin: var(--space-2xl) 0 var(--space-2xl);
+  /* margin: var(--space-2xl) 0 var(--space-2xl); */
 }
 
 /* Page-level carousel arrow wrapper (prev/next) */
@@ -902,7 +902,8 @@ h6 {
   gap: var(--space-xl);
   scroll-snap-type: x mandatory;
   margin-left: var(--space-xl);
-  padding-bottom: var(--space-3xl);
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-4xl);
 }
 
 .carousel-track > .vehicle-card, .carousel-track > .skeleton {
