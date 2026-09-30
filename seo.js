@@ -64,7 +64,7 @@
         "inLanguage": ["de", "en", "ko"],
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://dnrwautos.de/inventory/?q={search_term_string}",
+          "target": "https://dnrwautos.de/vehicles/?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       }

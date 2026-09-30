@@ -86,6 +86,46 @@
     show(0);
   }
 
+  // ── Page-level carousel arrows (scroll prev/next) ─────────────────────────────
+  function initCarouselArrows() {
+    document.querySelectorAll('.carousel > .carousel-container').forEach(container => {
+      const wrapper = container.parentElement;
+      const prevBtn = wrapper.querySelector('.carousel-btn--prev');
+      const nextBtn = wrapper.querySelector('.carousel-btn--next');
+      if (!prevBtn && !nextBtn) return;
+
+      const updateButtons = () => {
+        const atStart = container.scrollLeft <= 1;
+        const atEnd = container.scrollLeft + container.clientWidth >= container.scrollWidth - 1;
+        if (prevBtn) prevBtn.disabled = atStart;
+        if (nextBtn) nextBtn.disabled = atEnd;
+      };
+
+      const scroll = dir => {
+        const track = container.querySelector('.carousel-track');
+        const card = track && track.querySelector('.vehicle-card');
+        if (!card) return;
+        // Scroll exactly one card width + one inter-card gap (responsive: reads live layout).
+        const gap = track ? (parseFloat(getComputedStyle(track).columnGap) || 0) : 0;
+        const step = card.offsetWidth + gap;
+        container.scrollBy({ left: dir * step, behavior: 'smooth' });
+      };
+
+      if (prevBtn) prevBtn.addEventListener('click', () => scroll(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => scroll(1));
+      container.addEventListener('scroll', updateButtons, { passive: true });
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
+
+      // Recompute when the track is populated/replaced (e.g. skeletons -> cards),
+      // so `--next` isn't stuck disabled from the initial, non-overflowing state.
+      if ('MutationObserver' in window) {
+        const observer = new MutationObserver(() => updateButtons());
+        observer.observe(container, { childList: true, subtree: true });
+      }
+    });
+  }
+
   // ── Lazy-load images ─────────────────────────────────────────────────────────
   function lazyLoadImages() {
     if ('IntersectionObserver' in window) {
@@ -115,7 +155,7 @@
   function getSiteBasePath() {
     if (window.i18n && window.i18n.getBasePath) return window.i18n.getBasePath();
     const path = window.location.pathname;
-    return path.includes('/inventory/') ? '../' : '';
+    return path.includes('/vehicles/') ? '../' : '';
   }
 
   // Display name shown first on the website
@@ -219,7 +259,7 @@
   // '/', '/index.html'                              -> 'home'
   // '/about/', '/about/index.html'                  -> 'about'
   // '/contact/', '/contact/index.html'              -> 'contact'
-  // '/vehicles/', '/inventory/', '/vehicle-detail.html' -> 'vehicles'
+  // '/vehicles/', '/vehicles/', '/vehicle-detail.html' -> 'vehicles'
   // anything else                                   -> '' (no nav highlight)
   function pageSectionOf(path) {
     let norm = String(path).replace(/\/index\.html$/i, '').replace(/\/+$/, '');
@@ -321,6 +361,7 @@
     markActiveNav();
     // initReveal();
     lazyLoadImages();
+    initCarouselArrows();
   });
 
   // ── Expose utilities globally ─────────────────────────────────────────────────

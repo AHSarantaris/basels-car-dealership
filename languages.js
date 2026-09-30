@@ -100,11 +100,11 @@
     });
   }
 
-  // ── Get base path (supports inventory/ subdirectory) ────────────────────────
+  // ── Get base path (supports vehicles/ subdirectory) ────────────────────────
   function getBasePath() {
     const path = window.location.pathname;
-    // If we're in a subdirectory (like /inventory/), go up one level
-    if (path.includes('/inventory/')) return '../';
+    // If we're in a subdirectory (like /vehicles/), go up one level
+    if (path.includes('/vehicles/')) return '../';
     if (path.includes('/vehicles/'))  return '../';
     if (path.includes('/about/'))     return '../';
     if (path.includes('/contact/'))   return '../';
