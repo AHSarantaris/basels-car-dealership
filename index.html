@@ -145,29 +145,33 @@
 
     <!-- ── NEW ARRIVALS CAROUSEL ── -->
       <!-- <div class="container"> -->
-        <div class="newest__header">
-          <h3 id="featured-title" data-i18n="newest.title">Our Newest Offers</h3>
-        </div>
-        <div class="carousel">
-          <div class="carousel-container" id="new-arrivals-container" aria-live="polite" aria-label="Newly added vehicles">
-            <div class="carousel-track" id="carousel-track">
-              <!-- Populated by homepage.js -->
-              <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
-              <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
-              <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+        <section class="section">
+          <!-- <div > -->
+            <h3 class="newest__header" id="featured-title" data-i18n="newest.title">Our Newest Cars</h3>
+          <!-- </div> -->
+          <div class="carousel">
+            <div class="carousel-container" id="new-arrivals-container" aria-live="polite" aria-label="Newly added vehicles">
+              <div class="carousel-track" id="carousel-track">
+                <!-- Populated by homepage.js -->
+                <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+                <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+                <div class="skeleton" style="min-width:280px;height:400px;border-radius:var(--radius-xl);flex-shrink:0;"></div>
+              </div>
             </div>
+            <button class="carousel-btn carousel-btn--prev" type="button" aria-label="Previous vehicles">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="carousel-btn carousel-btn--next" type="button" aria-label="Next vehicles">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
           </div>
-          <button class="carousel-btn carousel-btn--prev" type="button" aria-label="Previous vehicles">
-            <i class="fas fa-chevron-left" aria-hidden="true"></i>
-          </button>
-          <button class="carousel-btn carousel-btn--next" type="button" aria-label="Next vehicles">
-            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-          </button>
-        </div>
-        <div class="text-center">
-          <a href="vehicles/" class="btn btn--outline btn--lg" data-i18n="featured.view_all">View All
-            Cars<i class="fas fa-arrow-right"></i></a>
-        </div>
+          <section class="section" style="padding-bottom: 0">
+            <div class="text-center">
+              <a href="vehicles/" class="btn btn--outline btn--lg" data-i18n="featured.view_all">View All
+                Cars<i class="fas fa-arrow-right"></i></a>
+            </div>
+          </section>
+        </section>
       <!-- </div> -->
 
     <!-- ── SERVICES ── -->
@@ -214,10 +218,16 @@
             </div>
           </article>
         </div>
-        <div class="text-center mt-3xl flex-col-center">
-          <a href="contact/" class="btn btn--primary btn--lg" data-i18n="services.cta">Get in Touch</a>
-          <a href="about/" class="btn btn--outline btn--lg" data-i18n="services.cta_about">About Us</a>
-        </div>
+      </div>
+    </section>
+    <section class="section  container">
+      <div class="section__header">
+        <h2 class="section__title">More Information</h2>
+        <p class="section__subtitle">Contact us today or learn more about our company</p>
+      </div>
+      <div class="text-center mt-3xl flex-col-center">
+        <a href="contact/" class="btn btn--primary btn--lg" data-i18n="services.cta">Get in Touch</a>
+        <a href="about/" class="btn btn--outline btn--lg" data-i18n="services.cta_about">About Us</a>
       </div>
     </section>
 

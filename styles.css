@@ -50,6 +50,7 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
+  --space-5xl: 8rem;
 
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -61,8 +62,8 @@
   --font-size-xl: 1.25rem;
   --font-size-2xl: 1.5rem;
   --font-size-3xl: 2rem;
-  --font-size-4xl: 2.75rem;
-  --font-size-5xl: 3.5rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 2.75rem;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -167,9 +168,10 @@ textarea {
 }
 
 .section {
-  padding-top: var(--space-4xl);
+  padding-top: var(--space-3xl);
   padding-bottom: var(--space-4xl);
 }
+
 
 .section--alt {
   /* background-color: var(--color-white); */
@@ -196,7 +198,7 @@ textarea {
 }
 
 .section__title {
-  font-size: var(--font-size-4xl);
+  font-size: var(--font-size-5xl);
   font-weight: var(--font-weight-extrabold);
   color: var(--color-primary);
   line-height: var(--line-height-tight);
@@ -711,6 +713,7 @@ h6 {
   background: var(--gradient-metallic);
   overflow: hidden;
   padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-xl);
 }
 
 .hero::before {
@@ -746,7 +749,8 @@ h6 {
   display: flex;
   flex-direction: column;
   align-items: start;
-  max-width: 760px;
+  /* max-width: 760px; */
+  max-width: 780px;
   margin-top: var(--nav-height);
 }
 
@@ -773,7 +777,7 @@ h6 {
 }
 
 .hero__headline {
-  font-size: clamp(2.2rem, 5vw, var(--font-size-3xl));
+  font-size: clamp(2.2rem, 5vw, var(--font-size-4xl));
   font-weight: var(--font-weight-extrabold);
   color: var(--color-white);
   line-height: 1.1;
@@ -856,6 +860,7 @@ h6 {
 
 .newest__header {
   /* text-align: center; */
+  font-size: var(--font-size-4xl);
   padding-left: var(--space-2xl);
   /* margin: var(--space-2xl) 0 var(--space-2xl); */
 }
@@ -887,7 +892,7 @@ h6 {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
-  padding-bottom: var(--space-sm);
+  /* padding-bottom: var(--space-sm); */
   /* Hide scrollbar on Firefox */
   scrollbar-width: none;
 }
@@ -903,7 +908,7 @@ h6 {
   scroll-snap-type: x mandatory;
   margin-left: var(--space-xl);
   padding-top: var(--space-2xl);
-  padding-bottom: var(--space-4xl);
+  padding-bottom: var(--space-xl);
 }
 
 .carousel-track > .vehicle-card, .carousel-track > .skeleton {
@@ -2415,7 +2420,7 @@ h6 {
 
 @media (max-width: 900px) {
   :root {
-    --container-pad: var(--space-lg);
+    /* --container-pad: var(--space-lg); */
     /* --space-4xl: 4rem; */
   }
 
@@ -2566,7 +2571,7 @@ h6 {
 
 @media (max-width: 480px) {
   :root {
-    --container-pad: var(--space-md);
+    /* --container-pad: var(--space-md); */
     /* --space-4xl: 5rem; */
   }
 
