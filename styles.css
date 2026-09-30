@@ -2574,7 +2574,7 @@ h6 {
 
 @media (max-width: 480px) {
   :root {
-    --container-pad: var(--space-xl);
+    --container-pad: var(--space-md);
     /* --space-4xl: 5rem; */
   }
 
