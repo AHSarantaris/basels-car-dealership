@@ -143,6 +143,20 @@
 
       if (prevBtn) prevBtn.addEventListener('click', () => scroll(-1));
       if (nextBtn) nextBtn.addEventListener('click', () => scroll(1));
+      let hovering = false;
+      wrapper.addEventListener('mouseenter', () => { hovering = true; });
+      wrapper.addEventListener('mouseleave', () => { hovering = false; });
+
+      // Arrow keys navigate while hovering this carousel.
+      document.addEventListener('keydown', e => {
+        if (!hovering) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' ||
+                  t.tagName === 'SELECT' || t.tagName === 'BUTTON' || t.isContentEditable)) return;
+        e.preventDefault();
+        scroll(e.key === 'ArrowRight' ? 1 : -1);
+      });
       container.addEventListener('scroll', updateButtons, { passive: true });
       window.addEventListener('resize', updateButtons);
       updateButtons();
