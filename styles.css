@@ -98,7 +98,7 @@
 
   /* Layout */
   --container-max: 1280px;
-  --container-pad: var(--space-xl);
+  --container-pad: var(--space-3xl);
   --nav-height: 60px;
 }
 
@@ -1765,7 +1765,8 @@ h6 {
 /* ===== CONTACT PAGE ===== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  /* grid-template-columns: 1fr 1.3fr; */
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-3xl);
   align-items: start;
   max-width: 1200px;
@@ -2422,7 +2423,7 @@ h6 {
 
 @media (max-width: 900px) {
   :root {
-    /* --container-pad: var(--space-lg); */
+    --container-pad: var(--space-2xl);
     /* --space-4xl: 4rem; */
   }
 
@@ -2573,7 +2574,7 @@ h6 {
 
 @media (max-width: 480px) {
   :root {
-    /* --container-pad: var(--space-md); */
+    --container-pad: var(--space-xl);
     /* --space-4xl: 5rem; */
   }
 
