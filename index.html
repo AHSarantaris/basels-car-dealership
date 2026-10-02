@@ -356,7 +356,7 @@
           const now = new Date();
 
           // Featured vehicles — populate carousel (no header)
-          populateTrack('featured-track', vehicles.filter(v => v.featured), lang, 'No featured vehicles.');
+          populateTrack('featured-track', vehicles.filter(v => v.featured).sort((a, b) => b.price - a.price), lang, 'No featured vehicles.');
 
           // New arrivals (within 90 days) — newest first — populate carousel
           const newVehicles = vehicles
