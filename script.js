@@ -118,7 +118,7 @@
         // track's 90%-width flex layout (5% gutter per side + inter-card gap).
         const track = container.querySelector('.carousel-track');
         const gap = track ? (parseFloat(getComputedStyle(track).columnGap) || 0) : 0;
-        const inset = gap + container.clientWidth * 0.05;
+        const inset = 2/3*gap + container.clientWidth * 0.075;
 
         // k = index of the last boundary at or before the current scroll position.
         let k = -1;
