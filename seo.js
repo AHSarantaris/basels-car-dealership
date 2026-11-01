@@ -11,11 +11,11 @@
     "@graph": [
       {
         "@type": ["AutoDealer", "LocalBusiness"],
-        "@id": "https://dnrwautos.de/#organization",
+        "@id": "https://d-autos.de/#organization",
         "name": "Daehan NRW Autos",
         "legalName": "DAEHAN NRW TRADING",
-        "url": "https://dnrwautos.de",
-        "logo": "https://dnrwautos.de/assets/images/logo.png",
+        "url": "https://d-autos.de",
+        "logo": "https://d-autos.de/assets/images/logo.png",
         "telephone": "+4917689146689",
         "email": "germany101werlte@gmail.com",
         "taxID": "414-40-01183",
@@ -32,8 +32,8 @@
           "longitude": 6.489
         },
         "sameAs": [
-          "https://dnrwautos.com",
-          "https://dnrwautos.co.kr"
+          "https://d-autos.com",
+          "https://d-autos.co.kr"
         ],
         "openingHoursSpecification": [
           {
@@ -56,15 +56,15 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://dnrwautos.de/#website",
-        "url": "https://dnrwautos.de",
+        "@id": "https://d-autos.de/#website",
+        "url": "https://d-autos.de",
         "name": "Daehan NRW Autos",
         "description": "Premium used cars from Germany, available for export worldwide.",
-        "publisher": { "@id": "https://dnrwautos.de/#organization" },
+        "publisher": { "@id": "https://d-autos.de/#organization" },
         "inLanguage": ["de", "en", "ko"],
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://dnrwautos.de/vehicles/?q={search_term_string}",
+          "target": "https://d-autos.de/vehicles/?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       }

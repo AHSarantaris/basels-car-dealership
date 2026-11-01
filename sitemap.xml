@@ -4,90 +4,90 @@
 
   <!-- Homepage — all language variants -->
   <url>
-    <loc>https://dnrwautos.de/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://dnrwautos.de/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dnrwautos.com/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dnrwautos.co.kr/" />
+    <loc>https://d-autos.de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://d-autos.de/" />
+    <!-- <xhtml:link rel="alternate" hreflang="en" href="https://d-autos.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://d-autos.co.kr/" /> -->
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.com/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://dnrwautos.de/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dnrwautos.com/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dnrwautos.co.kr/" />
+    <loc>https://d-autos.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://d-autos.de/" />
+    <!-- <xhtml:link rel="alternate" hreflang="en" href="https://d-autos.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://d-autos.co.kr/" /> -->
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.co.kr/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://dnrwautos.de/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dnrwautos.com/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dnrwautos.co.kr/" />
+    <loc>https://d-autos.co.kr/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://d-autos.de/" />
+    <!-- <xhtml:link rel="alternate" hreflang="en" href="https://d-autos.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://d-autos.co.kr/" /> -->
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- Inventory Page -->
   <url>
-    <loc>https://dnrwautos.de/vehicles/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://dnrwautos.de/vehicles/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dnrwautos.com/vehicles/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dnrwautos.co.kr/vehicles/" />
+    <loc>https://d-autos.de/vehicles/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://d-autos.de/vehicles/" />
+    <!-- <xhtml:link rel="alternate" hreflang="en" href="https://d-autos.com/vehicles/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://d-autos.co.kr/vehicles/" /> -->
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- About Page -->
   <url>
-    <loc>https://dnrwautos.de/about</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://dnrwautos.de/about" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dnrwautos.com/about" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dnrwautos.co.kr/about" />
+    <loc>https://d-autos.de/about</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://d-autos.de/about" />
+    <!-- <xhtml:link rel="alternate" hreflang="en" href="https://d-autos.com/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://d-autos.co.kr/about" /> -->
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <!-- Contact Page -->
   <url>
-    <loc>https://dnrwautos.de/contact</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://dnrwautos.de/contact" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dnrwautos.com/contact" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://dnrwautos.co.kr/contact" />
+    <loc>https://d-autos.de/contact</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://d-autos.de/contact" />
+    <!-- <xhtml:link rel="alternate" hreflang="en" href="https://d-autos.com/contact" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://d-autos.co.kr/contact" /> -->
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Individual Vehicle Pages (to be expanded as generate-vehicles.js runs) -->
-  <url>
-    <loc>https://dnrwautos.de/vehicles/bmw-118d-2018-1</loc>
+  <!-- <url>
+    <loc>https://d-autos.de/vehicles/bmw-118d-2018-1</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.de/vehicles/audi-a4-2016-2</loc>
+    <loc>https://d-autos.de/vehicles/audi-a4-2016-2</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.de/vehicles/volkswagen-golf-2020-3</loc>
+    <loc>https://d-autos.de/vehicles/volkswagen-golf-2020-3</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.de/vehicles/mercedes-benz-c220-2017-4</loc>
+    <loc>https://d-autos.de/vehicles/mercedes-benz-c220-2017-4</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.de/vehicles/toyota-corolla-2019-5</loc>
+    <loc>https://d-autos.de/vehicles/toyota-corolla-2019-5</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dnrwautos.de/vehicles/ford-focus-2015-6</loc>
+    <loc>https://d-autos.de/vehicles/ford-focus-2015-6</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
+  </url> -->
 
 </urlset>
